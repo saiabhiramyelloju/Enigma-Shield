@@ -1,0 +1,9 @@
+{
+  "name": "enigma-local-runtime",
+  "private": true,
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1",
+    "embedded-postgres": "17.12.0-beta.19",
+    "tesseract.js": "^6"
+  }
+}

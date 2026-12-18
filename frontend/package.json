@@ -1,0 +1,41 @@
+{
+  "name": "enigma-shield",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-router-dom": "^7",
+    "@tanstack/react-query": "^5",
+    "react-hook-form": "^7",
+    "@hookform/resolvers": "^5",
+    "zod": "^4",
+    "motion": "^12",
+    "lucide-react": "^0.544",
+    "recharts": "^3",
+    "@radix-ui/react-dialog": "^1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24",
+    "@vitejs/plugin-react": "^5",
+    "vite": "^7",
+    "vite-plugin-pwa": "^1",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4",
+    "typescript": "~5.9",
+    "vitest": "^4",
+    "@testing-library/react": "^16",
+    "jsdom": "^27",
+    "@playwright/test": "^1.55",
+    "prettier": "^3"
+  }
+}

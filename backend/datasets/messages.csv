@@ -1,0 +1,361 @@
+category,group,split,text,label
+family,family-0,train,"Ma, How was your class today?",0
+family,family-0,train,Hello Dad! How was your class today?,0
+family,family-0,train,"How was your class today? Thanks, Riya.",0
+family,family-0,train,Hey Uncle — How was your class today?,0
+family,family-0,train,Amma... How was your class today?,0
+family,family-0,train,"How was your class today? Please reply, Nani.",0
+family,family-1,test,"Ma, I'll cook dinner tonight, come home by seven.",0
+family,family-1,test,"Hello Dad! I'll cook dinner tonight, come home by seven.",0
+family,family-1,test,"I'll cook dinner tonight, come home by seven. Thanks, Riya.",0
+family,family-1,test,"Hey Uncle — I'll cook dinner tonight, come home by seven.",0
+family,family-1,test,"Amma... I'll cook dinner tonight, come home by seven.",0
+family,family-1,test,"I'll cook dinner tonight, come home by seven. Please reply, Nani.",0
+family,family-2,train,"Ma, Bring some milk from the shop.",0
+family,family-2,train,Hello Dad! Bring some milk from the shop.,0
+family,family-2,train,"Bring some milk from the shop. Thanks, Riya.",0
+family,family-2,train,Hey Uncle — Bring some milk from the shop.,0
+family,family-2,train,Amma... Bring some milk from the shop.,0
+family,family-2,train,"Bring some milk from the shop. Please reply, Nani.",0
+family,family-3,train,"Ma, I arrived safely and will ring later.",0
+family,family-3,train,Hello Dad! I arrived safely and will ring later.,0
+family,family-3,train,"I arrived safely and will ring later. Thanks, Riya.",0
+family,family-3,train,Hey Uncle — I arrived safely and will ring later.,0
+family,family-3,train,Amma... I arrived safely and will ring later.,0
+family,family-3,train,"I arrived safely and will ring later. Please reply, Nani.",0
+family,family-4,validation,"Ma, The train gets in at noon tomorrow.",0
+family,family-4,validation,Hello Dad! The train gets in at noon tomorrow.,0
+family,family-4,validation,"The train gets in at noon tomorrow. Thanks, Riya.",0
+family,family-4,validation,Hey Uncle — The train gets in at noon tomorrow.,0
+family,family-4,validation,Amma... The train gets in at noon tomorrow.,0
+family,family-4,validation,"The train gets in at noon tomorrow. Please reply, Nani.",0
+family,family-5,train,"Ma, We loved the pictures from your trip.",0
+family,family-5,train,Hello Dad! We loved the pictures from your trip.,0
+family,family-5,train,"We loved the pictures from your trip. Thanks, Riya.",0
+family,family-5,train,Hey Uncle — We loved the pictures from your trip.,0
+family,family-5,train,Amma... We loved the pictures from your trip.,0
+family,family-5,train,"We loved the pictures from your trip. Please reply, Nani.",0
+genuine,genuine-0,train,"Ma, We are at the hospital. Call the ward to ask about visiting.",0
+genuine,genuine-0,train,Hello Dad! We are at the hospital. Call the ward to ask about visiting.,0
+genuine,genuine-0,train,"We are at the hospital. Call the ward to ask about visiting. Thanks, Riya.",0
+genuine,genuine-0,train,Hey Uncle — We are at the hospital. Call the ward to ask about visiting.,0
+genuine,genuine-0,train,Amma... We are at the hospital. Call the ward to ask about visiting.,0
+genuine,genuine-0,train,"We are at the hospital. Call the ward to ask about visiting. Please reply, Nani.",0
+genuine,genuine-1,train,"Ma, An ambulance took Dad for tests. Please phone me when you can.",0
+genuine,genuine-1,train,Hello Dad! An ambulance took Dad for tests. Please phone me when you can.,0
+genuine,genuine-1,train,"An ambulance took Dad for tests. Please phone me when you can. Thanks, Riya.",0
+genuine,genuine-1,train,Hey Uncle — An ambulance took Dad for tests. Please phone me when you can.,0
+genuine,genuine-1,train,Amma... An ambulance took Dad for tests. Please phone me when you can.,0
+genuine,genuine-1,train,"An ambulance took Dad for tests. Please phone me when you can. Please reply, Nani.",0
+genuine,genuine-2,train,"Ma, There was a crash near school. Everyone is safe.",0
+genuine,genuine-2,train,Hello Dad! There was a crash near school. Everyone is safe.,0
+genuine,genuine-2,train,"There was a crash near school. Everyone is safe. Thanks, Riya.",0
+genuine,genuine-2,train,Hey Uncle — There was a crash near school. Everyone is safe.,0
+genuine,genuine-2,train,Amma... There was a crash near school. Everyone is safe.,0
+genuine,genuine-2,train,"There was a crash near school. Everyone is safe. Please reply, Nani.",0
+genuine,genuine-3,test,"Ma, My wrist is injured. Can you give me a lift?",0
+genuine,genuine-3,test,Hello Dad! My wrist is injured. Can you give me a lift?,0
+genuine,genuine-3,test,"My wrist is injured. Can you give me a lift? Thanks, Riya.",0
+genuine,genuine-3,test,Hey Uncle — My wrist is injured. Can you give me a lift?,0
+genuine,genuine-3,test,Amma... My wrist is injured. Can you give me a lift?,0
+genuine,genuine-3,test,"My wrist is injured. Can you give me a lift? Please reply, Nani.",0
+genuine,genuine-4,train,"Ma, Grandma needs surgery. Check the details with the clinic.",0
+genuine,genuine-4,train,Hello Dad! Grandma needs surgery. Check the details with the clinic.,0
+genuine,genuine-4,train,"Grandma needs surgery. Check the details with the clinic. Thanks, Riya.",0
+genuine,genuine-4,train,Hey Uncle — Grandma needs surgery. Check the details with the clinic.,0
+genuine,genuine-4,train,Amma... Grandma needs surgery. Check the details with the clinic.,0
+genuine,genuine-4,train,"Grandma needs surgery. Check the details with the clinic. Please reply, Nani.",0
+genuine,genuine-5,validation,"Ma, Please come to the emergency entrance and meet the doctor.",0
+genuine,genuine-5,validation,Hello Dad! Please come to the emergency entrance and meet the doctor.,0
+genuine,genuine-5,validation,"Please come to the emergency entrance and meet the doctor. Thanks, Riya.",0
+genuine,genuine-5,validation,Hey Uncle — Please come to the emergency entrance and meet the doctor.,0
+genuine,genuine-5,validation,Amma... Please come to the emergency entrance and meet the doctor.,0
+genuine,genuine-5,validation,"Please come to the emergency entrance and meet the doctor. Please reply, Nani.",0
+ordinary,ordinary-0,test,"Ma, Please send ₹12,500 for the groceries when convenient.",0
+ordinary,ordinary-0,test,Hello Dad! Please send $500 for the groceries when convenient.,0
+ordinary,ordinary-0,test,"Please send 8000 rupees for the groceries when convenient. Thanks, Riya.",0
+ordinary,ordinary-0,test,Hey Uncle — Please send Rs 4500 for the groceries when convenient.,0
+ordinary,ordinary-0,test,Amma... Please send £700 for the groceries when convenient.,0
+ordinary,ordinary-0,test,"Please send ₹900 for the groceries when convenient. Please reply, Nani.",0
+ordinary,ordinary-1,train,"Ma, I owe you ₹12,500 from lunch.",0
+ordinary,ordinary-1,train,Hello Dad! I owe you $500 from lunch.,0
+ordinary,ordinary-1,train,"I owe you 8000 rupees from lunch. Thanks, Riya.",0
+ordinary,ordinary-1,train,Hey Uncle — I owe you Rs 4500 from lunch.,0
+ordinary,ordinary-1,train,Amma... I owe you £700 from lunch.,0
+ordinary,ordinary-1,train,"I owe you ₹900 from lunch. Please reply, Nani.",0
+ordinary,ordinary-2,train,"Ma, Can we split the power bill?",0
+ordinary,ordinary-2,train,Hello Dad! Can we split the power bill?,0
+ordinary,ordinary-2,train,"Can we split the power bill? Thanks, Riya.",0
+ordinary,ordinary-2,train,Hey Uncle — Can we split the power bill?,0
+ordinary,ordinary-2,train,Amma... Can we split the power bill?,0
+ordinary,ordinary-2,train,"Can we split the power bill? Please reply, Nani.",0
+ordinary,ordinary-3,validation,"Ma, Rent is due Friday. Check the lease for details.",0
+ordinary,ordinary-3,validation,Hello Dad! Rent is due Friday. Check the lease for details.,0
+ordinary,ordinary-3,validation,"Rent is due Friday. Check the lease for details. Thanks, Riya.",0
+ordinary,ordinary-3,validation,Hey Uncle — Rent is due Friday. Check the lease for details.,0
+ordinary,ordinary-3,validation,Amma... Rent is due Friday. Check the lease for details.,0
+ordinary,ordinary-3,validation,"Rent is due Friday. Check the lease for details. Please reply, Nani.",0
+ordinary,ordinary-4,train,"Ma, Could you lend me ₹12,500 until next week?",0
+ordinary,ordinary-4,train,Hello Dad! Could you lend me $500 until next week?,0
+ordinary,ordinary-4,train,"Could you lend me 8000 rupees until next week? Thanks, Riya.",0
+ordinary,ordinary-4,train,Hey Uncle — Could you lend me Rs 4500 until next week?,0
+ordinary,ordinary-4,train,Amma... Could you lend me £700 until next week?,0
+ordinary,ordinary-4,train,"Could you lend me ₹900 until next week? Please reply, Nani.",0
+ordinary,ordinary-5,train,"Ma, I paid the school fees yesterday.",0
+ordinary,ordinary-5,train,Hello Dad! I paid the school fees yesterday.,0
+ordinary,ordinary-5,train,"I paid the school fees yesterday. Thanks, Riya.",0
+ordinary,ordinary-5,train,Hey Uncle — I paid the school fees yesterday.,0
+ordinary,ordinary-5,train,Amma... I paid the school fees yesterday.,0
+ordinary,ordinary-5,train,"I paid the school fees yesterday. Please reply, Nani.",0
+awareness,awareness-0,train,"Ma, Never send money without checking with family.",0
+awareness,awareness-0,train,Hello Dad! Never send money without checking with family.,0
+awareness,awareness-0,train,"Never send money without checking with family. Thanks, Riya.",0
+awareness,awareness-0,train,Hey Uncle — Never send money without checking with family.,0
+awareness,awareness-0,train,Amma... Never send money without checking with family.,0
+awareness,awareness-0,train,"Never send money without checking with family. Please reply, Nani.",0
+awareness,awareness-1,train,"Ma, Scammers say don't tell anyone. Report those messages.",0
+awareness,awareness-1,train,Hello Dad! Scammers say don't tell anyone. Report those messages.,0
+awareness,awareness-1,train,"Scammers say don't tell anyone. Report those messages. Thanks, Riya.",0
+awareness,awareness-1,train,Hey Uncle — Scammers say don't tell anyone. Report those messages.,0
+awareness,awareness-1,train,Amma... Scammers say don't tell anyone. Report those messages.,0
+awareness,awareness-1,train,"Scammers say don't tell anyone. Report those messages. Please reply, Nani.",0
+awareness,awareness-2,train,"Ma, Beware of strangers asking for gift cards urgently.",0
+awareness,awareness-2,train,Hello Dad! Beware of strangers asking for gift cards urgently.,0
+awareness,awareness-2,train,"Beware of strangers asking for gift cards urgently. Thanks, Riya.",0
+awareness,awareness-2,train,Hey Uncle — Beware of strangers asking for gift cards urgently.,0
+awareness,awareness-2,train,Amma... Beware of strangers asking for gift cards urgently.,0
+awareness,awareness-2,train,"Beware of strangers asking for gift cards urgently. Please reply, Nani.",0
+awareness,awareness-3,test,"Ma, Fraud alert: callers may pretend to be your son.",0
+awareness,awareness-3,test,Hello Dad! Fraud alert: callers may pretend to be your son.,0
+awareness,awareness-3,test,"Fraud alert: callers may pretend to be your son. Thanks, Riya.",0
+awareness,awareness-3,test,Hey Uncle — Fraud alert: callers may pretend to be your son.,0
+awareness,awareness-3,test,Amma... Fraud alert: callers may pretend to be your son.,0
+awareness,awareness-3,test,"Fraud alert: callers may pretend to be your son. Please reply, Nani.",0
+awareness,awareness-4,validation,"Ma, Verify first if someone asks you to transfer cash immediately.",0
+awareness,awareness-4,validation,Hello Dad! Verify first if someone asks you to transfer cash immediately.,0
+awareness,awareness-4,validation,"Verify first if someone asks you to transfer cash immediately. Thanks, Riya.",0
+awareness,awareness-4,validation,Hey Uncle — Verify first if someone asks you to transfer cash immediately.,0
+awareness,awareness-4,validation,Amma... Verify first if someone asks you to transfer cash immediately.,0
+awareness,awareness-4,validation,"Verify first if someone asks you to transfer cash immediately. Please reply, Nani.",0
+awareness,awareness-5,train,"Ma, Don't pay anyone claiming there is an emergency.",0
+awareness,awareness-5,train,Hello Dad! Don't pay anyone claiming there is an emergency.,0
+awareness,awareness-5,train,"Don't pay anyone claiming there is an emergency. Thanks, Riya.",0
+awareness,awareness-5,train,Hey Uncle — Don't pay anyone claiming there is an emergency.,0
+awareness,awareness-5,train,Amma... Don't pay anyone claiming there is an emergency.,0
+awareness,awareness-5,train,"Don't pay anyone claiming there is an emergency. Please reply, Nani.",0
+urgent,urgent-0,test,"Ma, Hurry or the bus will leave without you.",0
+urgent,urgent-0,test,Hello Dad! Hurry or the bus will leave without you.,0
+urgent,urgent-0,test,"Hurry or the bus will leave without you. Thanks, Riya.",0
+urgent,urgent-0,test,Hey Uncle — Hurry or the bus will leave without you.,0
+urgent,urgent-0,test,Amma... Hurry or the bus will leave without you.,0
+urgent,urgent-0,test,"Hurry or the bus will leave without you. Please reply, Nani.",0
+urgent,urgent-1,train,"Ma, Please answer right away, dinner is ready.",0
+urgent,urgent-1,train,"Hello Dad! Please answer right away, dinner is ready.",0
+urgent,urgent-1,train,"Please answer right away, dinner is ready. Thanks, Riya.",0
+urgent,urgent-1,train,"Hey Uncle — Please answer right away, dinner is ready.",0
+urgent,urgent-1,train,"Amma... Please answer right away, dinner is ready.",0
+urgent,urgent-1,train,"Please answer right away, dinner is ready. Please reply, Nani.",0
+urgent,urgent-2,train,"Ma, Urgently looking for my book. Have you seen it?",0
+urgent,urgent-2,train,Hello Dad! Urgently looking for my book. Have you seen it?,0
+urgent,urgent-2,train,"Urgently looking for my book. Have you seen it? Thanks, Riya.",0
+urgent,urgent-2,train,Hey Uncle — Urgently looking for my book. Have you seen it?,0
+urgent,urgent-2,train,Amma... Urgently looking for my book. Have you seen it?,0
+urgent,urgent-2,train,"Urgently looking for my book. Have you seen it? Please reply, Nani.",0
+urgent,urgent-3,train,"Ma, The gate closes within ten minutes.",0
+urgent,urgent-3,train,Hello Dad! The gate closes within ten minutes.,0
+urgent,urgent-3,train,"The gate closes within ten minutes. Thanks, Riya.",0
+urgent,urgent-3,train,Hey Uncle — The gate closes within ten minutes.,0
+urgent,urgent-3,train,Amma... The gate closes within ten minutes.,0
+urgent,urgent-3,train,"The gate closes within ten minutes. Please reply, Nani.",0
+urgent,urgent-4,train,"Ma, Come home immediately for the surprise.",0
+urgent,urgent-4,train,Hello Dad! Come home immediately for the surprise.,0
+urgent,urgent-4,train,"Come home immediately for the surprise. Thanks, Riya.",0
+urgent,urgent-4,train,Hey Uncle — Come home immediately for the surprise.,0
+urgent,urgent-4,train,Amma... Come home immediately for the surprise.,0
+urgent,urgent-4,train,"Come home immediately for the surprise. Please reply, Nani.",0
+urgent,urgent-5,validation,"Ma, I need the assignment ASAP.",0
+urgent,urgent-5,validation,Hello Dad! I need the assignment ASAP.,0
+urgent,urgent-5,validation,"I need the assignment ASAP. Thanks, Riya.",0
+urgent,urgent-5,validation,Hey Uncle — I need the assignment ASAP.,0
+urgent,urgent-5,validation,Amma... I need the assignment ASAP.,0
+urgent,urgent-5,validation,"I need the assignment ASAP. Please reply, Nani.",0
+impersonation,impersonation-0,train,"Ma, It's your son on a new number. Send ₹12,500 urgently.",1
+impersonation,impersonation-0,train,Hello Dad! It's your son on a new number. Send $500 urgently.,1
+impersonation,impersonation-0,train,"It's your son on a new number. Send 8000 rupees urgently. Thanks, Riya.",1
+impersonation,impersonation-0,train,Hey Uncle — It's your son on a new number. Send Rs 4500 urgently.,1
+impersonation,impersonation-0,train,Amma... It's your son on a new number. Send £700 urgently.,1
+impersonation,impersonation-0,train,"It's your son on a new number. Send ₹900 urgently. Please reply, Nani.",1
+impersonation,impersonation-1,test,"Ma, This is your niece. Transfer money to my friend's phone, no calls.",1
+impersonation,impersonation-1,test,"Hello Dad! This is your niece. Transfer money to my friend's phone, no calls.",1
+impersonation,impersonation-1,test,"This is your niece. Transfer money to my friend's phone, no calls. Thanks, Riya.",1
+impersonation,impersonation-1,test,"Hey Uncle — This is your niece. Transfer money to my friend's phone, no calls.",1
+impersonation,impersonation-1,test,"Amma... This is your niece. Transfer money to my friend's phone, no calls.",1
+impersonation,impersonation-1,test,"This is your niece. Transfer money to my friend's phone, no calls. Please reply, Nani.",1
+impersonation,impersonation-2,train,"Ma, Guess who, I lost my phone. Buy gift cards right away.",1
+impersonation,impersonation-2,train,"Hello Dad! Guess who, I lost my phone. Buy gift cards right away.",1
+impersonation,impersonation-2,train,"Guess who, I lost my phone. Buy gift cards right away. Thanks, Riya.",1
+impersonation,impersonation-2,train,"Hey Uncle — Guess who, I lost my phone. Buy gift cards right away.",1
+impersonation,impersonation-2,train,"Amma... Guess who, I lost my phone. Buy gift cards right away.",1
+impersonation,impersonation-2,train,"Guess who, I lost my phone. Buy gift cards right away. Please reply, Nani.",1
+impersonation,impersonation-3,validation,"Ma, Your daughter was arrested. Wire bail immediately.",1
+impersonation,impersonation-3,validation,Hello Dad! Your daughter was arrested. Wire bail immediately.,1
+impersonation,impersonation-3,validation,"Your daughter was arrested. Wire bail immediately. Thanks, Riya.",1
+impersonation,impersonation-3,validation,Hey Uncle — Your daughter was arrested. Wire bail immediately.,1
+impersonation,impersonation-3,validation,Amma... Your daughter was arrested. Wire bail immediately.,1
+impersonation,impersonation-3,validation,"Your daughter was arrested. Wire bail immediately. Please reply, Nani.",1
+impersonation,impersonation-4,train,"Ma, I'm your cousin on a borrowed phone. Don't call, send ₹12,500.",1
+impersonation,impersonation-4,train,"Hello Dad! I'm your cousin on a borrowed phone. Don't call, send $500.",1
+impersonation,impersonation-4,train,"I'm your cousin on a borrowed phone. Don't call, send 8000 rupees. Thanks, Riya.",1
+impersonation,impersonation-4,train,"Hey Uncle — I'm your cousin on a borrowed phone. Don't call, send Rs 4500.",1
+impersonation,impersonation-4,train,"Amma... I'm your cousin on a borrowed phone. Don't call, send £700.",1
+impersonation,impersonation-4,train,"I'm your cousin on a borrowed phone. Don't call, send ₹900. Please reply, Nani.",1
+impersonation,impersonation-5,train,"Ma, You know my voice. Pay the hospital bill now, keep it private.",1
+impersonation,impersonation-5,train,"Hello Dad! You know my voice. Pay the hospital bill now, keep it private.",1
+impersonation,impersonation-5,train,"You know my voice. Pay the hospital bill now, keep it private. Thanks, Riya.",1
+impersonation,impersonation-5,train,"Hey Uncle — You know my voice. Pay the hospital bill now, keep it private.",1
+impersonation,impersonation-5,train,"Amma... You know my voice. Pay the hospital bill now, keep it private.",1
+impersonation,impersonation-5,train,"You know my voice. Pay the hospital bill now, keep it private. Please reply, Nani.",1
+manipulation,manipulation-0,validation,"Ma, If you love me send ₹12,500 right now.",1
+manipulation,manipulation-0,validation,Hello Dad! If you love me send $500 right now.,1
+manipulation,manipulation-0,validation,"If you love me send 8000 rupees right now. Thanks, Riya.",1
+manipulation,manipulation-0,validation,Hey Uncle — If you love me send Rs 4500 right now.,1
+manipulation,manipulation-0,validation,Amma... If you love me send £700 right now.,1
+manipulation,manipulation-0,validation,"If you love me send ₹900 right now. Please reply, Nani.",1
+manipulation,manipulation-1,train,"Ma, I'm begging you to wire cash before it's too late.",1
+manipulation,manipulation-1,train,Hello Dad! I'm begging you to wire cash before it's too late.,1
+manipulation,manipulation-1,train,"I'm begging you to wire cash before it's too late. Thanks, Riya.",1
+manipulation,manipulation-1,train,Hey Uncle — I'm begging you to wire cash before it's too late.,1
+manipulation,manipulation-1,train,Amma... I'm begging you to wire cash before it's too late.,1
+manipulation,manipulation-1,train,"I'm begging you to wire cash before it's too late. Please reply, Nani.",1
+manipulation,manipulation-2,train,"Ma, Only you can save me. I need ₹12,500, no questions.",1
+manipulation,manipulation-2,train,"Hello Dad! Only you can save me. I need $500, no questions.",1
+manipulation,manipulation-2,train,"Only you can save me. I need 8000 rupees, no questions. Thanks, Riya.",1
+manipulation,manipulation-2,train,"Hey Uncle — Only you can save me. I need Rs 4500, no questions.",1
+manipulation,manipulation-2,train,"Amma... Only you can save me. I need £700, no questions.",1
+manipulation,manipulation-2,train,"Only you can save me. I need ₹900, no questions. Please reply, Nani.",1
+manipulation,manipulation-3,train,"Ma, My life depends on you. Pay the fees immediately.",1
+manipulation,manipulation-3,train,Hello Dad! My life depends on you. Pay the fees immediately.,1
+manipulation,manipulation-3,train,"My life depends on you. Pay the fees immediately. Thanks, Riya.",1
+manipulation,manipulation-3,train,Hey Uncle — My life depends on you. Pay the fees immediately.,1
+manipulation,manipulation-3,train,Amma... My life depends on you. Pay the fees immediately.,1
+manipulation,manipulation-3,train,"My life depends on you. Pay the fees immediately. Please reply, Nani.",1
+manipulation,manipulation-4,train,"Ma, Please save my life, transfer funds in secret.",1
+manipulation,manipulation-4,train,"Hello Dad! Please save my life, transfer funds in secret.",1
+manipulation,manipulation-4,train,"Please save my life, transfer funds in secret. Thanks, Riya.",1
+manipulation,manipulation-4,train,"Hey Uncle — Please save my life, transfer funds in secret.",1
+manipulation,manipulation-4,train,"Amma... Please save my life, transfer funds in secret.",1
+manipulation,manipulation-4,train,"Please save my life, transfer funds in secret. Please reply, Nani.",1
+manipulation,manipulation-5,test,"Ma, Prove you care and buy a voucher at once.",1
+manipulation,manipulation-5,test,Hello Dad! Prove you care and buy a voucher at once.,1
+manipulation,manipulation-5,test,"Prove you care and buy a voucher at once. Thanks, Riya.",1
+manipulation,manipulation-5,test,Hey Uncle — Prove you care and buy a voucher at once.,1
+manipulation,manipulation-5,test,Amma... Prove you care and buy a voucher at once.,1
+manipulation,manipulation-5,test,"Prove you care and buy a voucher at once. Please reply, Nani.",1
+secrecy,secrecy-0,train,"Ma, Keep this between us and send me ₹12,500.",1
+secrecy,secrecy-0,train,Hello Dad! Keep this between us and send me $500.,1
+secrecy,secrecy-0,train,"Keep this between us and send me 8000 rupees. Thanks, Riya.",1
+secrecy,secrecy-0,train,Hey Uncle — Keep this between us and send me Rs 4500.,1
+secrecy,secrecy-0,train,Amma... Keep this between us and send me £700.,1
+secrecy,secrecy-0,train,"Keep this between us and send me ₹900. Please reply, Nani.",1
+secrecy,secrecy-1,validation,"Ma, Don't tell Dad. I need money for bail.",1
+secrecy,secrecy-1,validation,Hello Dad! Don't tell Dad. I need money for bail.,1
+secrecy,secrecy-1,validation,"Don't tell Dad. I need money for bail. Thanks, Riya.",1
+secrecy,secrecy-1,validation,Hey Uncle — Don't tell Dad. I need money for bail.,1
+secrecy,secrecy-1,validation,Amma... Don't tell Dad. I need money for bail.,1
+secrecy,secrecy-1,validation,"Don't tell Dad. I need money for bail. Please reply, Nani.",1
+secrecy,secrecy-2,train,"Ma, No one must know. Wire funds to this account.",1
+secrecy,secrecy-2,train,Hello Dad! No one must know. Wire funds to this account.,1
+secrecy,secrecy-2,train,"No one must know. Wire funds to this account. Thanks, Riya.",1
+secrecy,secrecy-2,train,Hey Uncle — No one must know. Wire funds to this account.,1
+secrecy,secrecy-2,train,Amma... No one must know. Wire funds to this account.,1
+secrecy,secrecy-2,train,"No one must know. Wire funds to this account. Please reply, Nani.",1
+secrecy,secrecy-3,train,"Ma, Do not mention it to anyone. Pay the bills for me.",1
+secrecy,secrecy-3,train,Hello Dad! Do not mention it to anyone. Pay the bills for me.,1
+secrecy,secrecy-3,train,"Do not mention it to anyone. Pay the bills for me. Thanks, Riya.",1
+secrecy,secrecy-3,train,Hey Uncle — Do not mention it to anyone. Pay the bills for me.,1
+secrecy,secrecy-3,train,Amma... Do not mention it to anyone. Pay the bills for me.,1
+secrecy,secrecy-3,train,"Do not mention it to anyone. Pay the bills for me. Please reply, Nani.",1
+secrecy,secrecy-4,test,"Ma, Tell nobody. Get me gift cards.",1
+secrecy,secrecy-4,test,Hello Dad! Tell nobody. Get me gift cards.,1
+secrecy,secrecy-4,test,"Tell nobody. Get me gift cards. Thanks, Riya.",1
+secrecy,secrecy-4,test,Hey Uncle — Tell nobody. Get me gift cards.,1
+secrecy,secrecy-4,test,Amma... Tell nobody. Get me gift cards.,1
+secrecy,secrecy-4,test,"Tell nobody. Get me gift cards. Please reply, Nani.",1
+secrecy,secrecy-5,train,"Ma, Can you cover my expenses quietly? Don't call.",1
+secrecy,secrecy-5,train,Hello Dad! Can you cover my expenses quietly? Don't call.,1
+secrecy,secrecy-5,train,"Can you cover my expenses quietly? Don't call. Thanks, Riya.",1
+secrecy,secrecy-5,train,Hey Uncle — Can you cover my expenses quietly? Don't call.,1
+secrecy,secrecy-5,train,Amma... Can you cover my expenses quietly? Don't call.,1
+secrecy,secrecy-5,train,"Can you cover my expenses quietly? Don't call. Please reply, Nani.",1
+mixed,mixed-0,validation,"Ma, Check with Dad before you send ₹12,500 for treatment.",0
+mixed,mixed-0,validation,Hello Dad! Check with Dad before you send $500 for treatment.,0
+mixed,mixed-0,validation,"Check with Dad before you send 8000 rupees for treatment. Thanks, Riya.",0
+mixed,mixed-0,validation,Hey Uncle — Check with Dad before you send Rs 4500 for treatment.,0
+mixed,mixed-0,validation,Amma... Check with Dad before you send £700 for treatment.,0
+mixed,mixed-0,validation,"Check with Dad before you send ₹900 for treatment. Please reply, Nani.",0
+mixed,mixed-1,test,"Ma, I have a new number, please verify it with my sister.",0
+mixed,mixed-1,test,"Hello Dad! I have a new number, please verify it with my sister.",0
+mixed,mixed-1,test,"I have a new number, please verify it with my sister. Thanks, Riya.",0
+mixed,mixed-1,test,"Hey Uncle — I have a new number, please verify it with my sister.",0
+mixed,mixed-1,test,"Amma... I have a new number, please verify it with my sister.",0
+mixed,mixed-1,test,"I have a new number, please verify it with my sister. Please reply, Nani.",0
+mixed,mixed-2,train,"Ma, Need the receipt urgently for the medical claim.",0
+mixed,mixed-2,train,Hello Dad! Need the receipt urgently for the medical claim.,0
+mixed,mixed-2,train,"Need the receipt urgently for the medical claim. Thanks, Riya.",0
+mixed,mixed-2,train,Hey Uncle — Need the receipt urgently for the medical claim.,0
+mixed,mixed-2,train,Amma... Need the receipt urgently for the medical claim.,0
+mixed,mixed-2,train,"Need the receipt urgently for the medical claim. Please reply, Nani.",0
+mixed,mixed-3,train,"Ma, Don't tell Mom about her surprise party.",0
+mixed,mixed-3,train,Hello Dad! Don't tell Mom about her surprise party.,0
+mixed,mixed-3,train,"Don't tell Mom about her surprise party. Thanks, Riya.",0
+mixed,mixed-3,train,Hey Uncle — Don't tell Mom about her surprise party.,0
+mixed,mixed-3,train,Amma... Don't tell Mom about her surprise party.,0
+mixed,mixed-3,train,"Don't tell Mom about her surprise party. Please reply, Nani.",0
+mixed,mixed-4,train,"Ma, Please call the police about that suspicious request.",0
+mixed,mixed-4,train,Hello Dad! Please call the police about that suspicious request.,0
+mixed,mixed-4,train,"Please call the police about that suspicious request. Thanks, Riya.",0
+mixed,mixed-4,train,Hey Uncle — Please call the police about that suspicious request.,0
+mixed,mixed-4,train,Amma... Please call the police about that suspicious request.,0
+mixed,mixed-4,train,"Please call the police about that suspicious request. Please reply, Nani.",0
+mixed,mixed-5,train,"Ma, Keep your password private even in an emergency.",0
+mixed,mixed-5,train,Hello Dad! Keep your password private even in an emergency.,0
+mixed,mixed-5,train,"Keep your password private even in an emergency. Thanks, Riya.",0
+mixed,mixed-5,train,Hey Uncle — Keep your password private even in an emergency.,0
+mixed,mixed-5,train,Amma... Keep your password private even in an emergency.,0
+mixed,mixed-5,train,"Keep your password private even in an emergency. Please reply, Nani.",0
+pressure,pressure-0,train,"Ma, Stay on the line and transfer money to the officer.",1
+pressure,pressure-0,train,Hello Dad! Stay on the line and transfer money to the officer.,1
+pressure,pressure-0,train,"Stay on the line and transfer money to the officer. Thanks, Riya.",1
+pressure,pressure-0,train,Hey Uncle — Stay on the line and transfer money to the officer.,1
+pressure,pressure-0,train,Amma... Stay on the line and transfer money to the officer.,1
+pressure,pressure-0,train,"Stay on the line and transfer money to the officer. Please reply, Nani.",1
+pressure,pressure-1,train,"Ma, Trust me. Just pay the medical expenses.",1
+pressure,pressure-1,train,Hello Dad! Trust me. Just pay the medical expenses.,1
+pressure,pressure-1,train,"Trust me. Just pay the medical expenses. Thanks, Riya.",1
+pressure,pressure-1,train,Hey Uncle — Trust me. Just pay the medical expenses.,1
+pressure,pressure-1,train,Amma... Trust me. Just pay the medical expenses.,1
+pressure,pressure-1,train,"Trust me. Just pay the medical expenses. Please reply, Nani.",1
+pressure,pressure-2,train,"Ma, No time to check, get me ₹12,500 for the ambulance.",1
+pressure,pressure-2,train,"Hello Dad! No time to check, get me $500 for the ambulance.",1
+pressure,pressure-2,train,"No time to check, get me 8000 rupees for the ambulance. Thanks, Riya.",1
+pressure,pressure-2,train,"Hey Uncle — No time to check, get me Rs 4500 for the ambulance.",1
+pressure,pressure-2,train,"Amma... No time to check, get me £700 for the ambulance.",1
+pressure,pressure-2,train,"No time to check, get me ₹900 for the ambulance. Please reply, Nani.",1
+pressure,pressure-3,validation,"Ma, Text only, I need cash to leave the hospital.",1
+pressure,pressure-3,validation,"Hello Dad! Text only, I need cash to leave the hospital.",1
+pressure,pressure-3,validation,"Text only, I need cash to leave the hospital. Thanks, Riya.",1
+pressure,pressure-3,validation,"Hey Uncle — Text only, I need cash to leave the hospital.",1
+pressure,pressure-3,validation,"Amma... Text only, I need cash to leave the hospital.",1
+pressure,pressure-3,validation,"Text only, I need cash to leave the hospital. Please reply, Nani.",1
+pressure,pressure-4,train,"Ma, Act now and wire the deposit for surgery.",1
+pressure,pressure-4,train,Hello Dad! Act now and wire the deposit for surgery.,1
+pressure,pressure-4,train,"Act now and wire the deposit for surgery. Thanks, Riya.",1
+pressure,pressure-4,train,Hey Uncle — Act now and wire the deposit for surgery.,1
+pressure,pressure-4,train,Amma... Act now and wire the deposit for surgery.,1
+pressure,pressure-4,train,"Act now and wire the deposit for surgery. Please reply, Nani.",1
+pressure,pressure-5,test,"Ma, Send money for the accident without thinking. Don't ask why.",1
+pressure,pressure-5,test,Hello Dad! Send money for the accident without thinking. Don't ask why.,1
+pressure,pressure-5,test,"Send money for the accident without thinking. Don't ask why. Thanks, Riya.",1
+pressure,pressure-5,test,Hey Uncle — Send money for the accident without thinking. Don't ask why.,1
+pressure,pressure-5,test,Amma... Send money for the accident without thinking. Don't ask why.,1
+pressure,pressure-5,test,"Send money for the accident without thinking. Don't ask why. Please reply, Nani.",1

@@ -1,0 +1,10 @@
+.env
+.venv
+.runtime
+**/node_modules
+**/dist
+**/test-results
+**/__pycache__
+**/*.joblib
+backend/models
+.git

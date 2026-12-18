@@ -1,0 +1,50 @@
+[
+  [
+    "Urgent pressure",
+    20,
+    "\\b(urgent(ly)?|immediately|right (now|away)|asap|within (\\d+|ten|five) minutes|no time|hurry|act now|without thinking|before it.s too late|at once|straight away|time is running out|now or never)\\b",
+    "A short deadline can make it harder to check a story."
+  ],
+  [
+    "Secrecy",
+    20,
+    "\\b(don't|do not|never) (tell|mention|share|inform)|\\b(keep (this |it )?(a )?(secret|private|between us)|between (us|you and me)|no one (can|must|should) know|tell nobody|quietly|in secret)\\b",
+    "Isolation cuts you off from people who can check the claim."
+  ],
+  [
+    "Emotional manipulation",
+    15,
+    "\\b(if you (love|care)|only you|beg(ging)? you|my life depends|please save|i'm (terrified|scared)|you.re my only|save (me|my life)|prove you|let me down|for my sake|trust me|i.ll die)\\b",
+    "Fear or guilt can override your normal precautions."
+  ],
+  [
+    "Financial demand",
+    15,
+    "\\b(send|transfer|wire|pay|deposit|lend|need|give|buy|cover|arrange|owe|bring|get me|forward)\\b[^.!?]{0,45}(?:[₹$£€]\\s?[0-9]|\\b(money|cash|funds|rupees|rs\\.?|inr|dollars|bail|fees?|expenses|bills?|payment|voucher|gift cards?|crypto|bitcoin|[0-9][0-9,]{2,})\\b)",
+    "Check any request for money through a separate, familiar channel."
+  ],
+  [
+    "Impersonation indicators",
+    10,
+    "\\b(it's (me|your)|this is (your|me)|i am your|i'm your|speaking (for|on behalf)|you know my voice|your (son|daughter|child|brother|sister|grandson|granddaughter)|guess who|recognize my voice)\\b",
+    "A claim of identity alone cannot establish who is speaking."
+  ],
+  [
+    "Discouraging verification",
+    15,
+    "\\b((don't|do not|can't|cannot|never|no need to) (call|ring|verify|check|contact|ask|phone|speak)|no (calls|questions)|just (pay|send|transfer)|text only|stop asking|stay on (the )?line)\\b",
+    "Someone is discouraging a call or an independent check."
+  ],
+  [
+    "Suspicious contact change",
+    5,
+    "\\b((new|different|borrowed|temporary|another|friend's|someone else's) (number|phone|sim|mobile|account)|lost my (phone|sim)|phone (broke|is broken|was stolen|is dead)|changed my number)\\b",
+    "A change of contact can sidestep an established way to reach someone."
+  ],
+  [
+    "Emergency claim",
+    0,
+    "\\b(accident|emergency|hospital|surgery|medical|arrest(ed)?|jail|hurt|injured|kidnapped|ambulance|crash|stranded|police|bail|icu)\\b",
+    "Emergency language provides context. It adds no points by itself."
+  ]
+]

@@ -1,0 +1,15 @@
+.venv/
+.env
+.runtime/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.log
+.pytest_cache/
+test-results/
+playwright-report/
+*.joblib
+*.db
+*.tsbuildinfo
+backend/models/
