@@ -1,3 +1,4 @@
+import { FamilyReport } from "./FamilyReport";
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -454,7 +455,8 @@ export function Results() {
       : null;
   const q = useData("/analyses/" + id, id !== "private"),
     [include, set] = useState(false),
-    [summary, write] = useState("");
+    [summary, write] = useState(""),
+    [shareId, setShareId] = useState("");
   const { run, notice, busy } = useTask();
   useEffect(
     () => () => {
@@ -540,9 +542,25 @@ export function Results() {
                   />
                 </label>
                 <small>
-                  Only this summary and your name go to your accepted circle.
-                  Expires after five minutes.
+                  Your accepted circle will see your name and summary.
                 </small>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={shareId === a.id}
+                    onChange={(event) => setShareId(event.target.checked ? a.id : "")}
+                  />
+                  Share analysis report with my family
+                </label>
+                {shareId === a.id && (
+                  <>
+                    <FamilyReport preview report={{ ...a, voice_state: a.acoustic?.state }} />
+                    <small>
+                      The report excludes original messages, transcripts and media.
+                      Access lasts up to five minutes. Recipients can keep downloads.
+                    </small>
+                  </>
+                )}
                 <button
                   className="btn"
                   disabled={busy || summary.trim().length < 5}
@@ -551,7 +569,9 @@ export function Results() {
                       await api("/emergencies", "POST", {
                         analysis_id: a.id,
                         summary,
+                        ...(shareId === a.id ? { share_report: true } : {}),
                       });
+                      setShareId("");
                       refresh();
                       nav("/verify");
                     })
