@@ -79,3 +79,10 @@ Use `../.venv/bin/python` and forward slashes on Linux. The production PWA must 
 ## Engineering notes
 
 [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Training](docs/AI_MODEL.md) · [Scoring](docs/RISK_SCORING.md) · [Sustainability](docs/SUSTAINABILITY.md) · [Measurements](docs/BENCHMARK_RESULTS.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Deployment and phone setup](docs/DEPLOYMENT.md) · [Judges’ questions](docs/JUDGES_QA.md) · [Future work](docs/FUTURE_SCOPE.md)
+
+-- 
+## By Team Enigma
+- Abhiram
+- Siddhartha
+- Rajasri
+- Yashaswini
