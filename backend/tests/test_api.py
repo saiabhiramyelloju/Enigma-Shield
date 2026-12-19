@@ -374,7 +374,10 @@ def test_family_audio_follows_report_access_and_expires(accounts):
         share_report=True,
         audio_pcm=base64.b64encode(raw).decode(),
     )
-    for bad in ({"share_report": False}, {"audio_pcm": "invalid!"}):
+    without_clip = {k: v for k, v in payload.items() if k != "audio_pcm"}
+    assert a.post("/api/emergencies", json=without_clip).status_code == 422
+    assert b.get("/api/emergencies").json() == []
+    for bad in ({"share_report": False}, {"audio_pcm": "invalid!"}, {"audio_pcm": None}):
         assert a.post("/api/emergencies", json={**payload, **bad}).status_code == 422
     e = a.post("/api/emergencies", json=payload).json()
     path = "/api/emergencies/" + e["id"]
