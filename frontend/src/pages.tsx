@@ -1,3 +1,4 @@
+import { FamilyReport } from "./FamilyReport";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -299,6 +300,11 @@ function RequestCard({ e }: { e: Item }) {
         </p>
       )}
       <h3>{e.approved_summary}</h3>
+      {active && (e.report ? (
+        <FamilyReport report={e.report} />
+      ) : (
+        <small>Summary only · No report shared</small>
+      ))}
       <p>
         {e.confirmations} of {e.required_confirmations} confirmations ·{" "}
         {e.eligible} eligible{" "}
