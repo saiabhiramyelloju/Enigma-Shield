@@ -28,15 +28,105 @@ function since(start?: number) {
     ? duration(Math.max(0, Math.floor((Date.now() - start) / 1000)))
     : "00:00";
 }
-function capture() {
+// One request in flight and at most one waiting window, even on a cold start.
+function microphoneWindows(
+  csrf: string,
+  report: (result: Item) => void,
+  fail: (message: string) => void,
+) {
+  const size = 64600, hop = 32000;
+  const buffer = new Int16Array(size);
+  let used = 0, dropped = 0, stopped = false;
+  let pending: Int16Array | undefined;
+  let request: AbortController | undefined;
+  let state: string | undefined;
+  let failures = 0;
+  async function processWindow(samples: Int16Array) {
+    const controller = new AbortController();
+    request = controller;
+    const started = performance.now();
+    const timeout = setTimeout(() => controller.abort(), 45000);
+    try {
+      const bytes = new Uint8Array(samples.buffer);
+      const parts: string[] = [];
+      for (let i = 0; i < bytes.length; i += 8192)
+        parts.push(String.fromCharCode(...bytes.subarray(i, i + 8192)));
+      const response = await fetch("/api/voice/window", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Shield": "1", "X-CSRF": csrf },
+        body: JSON.stringify({ pcm: btoa(parts.join("")), context: state }),
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (stopped) return;
+      if (response.status === 401 || response.status === 403) {
+        fail("Refresh the page and sign in again to use Live Protection.");
+        return;
+      }
+      if (response.status === 409) {
+        fail("End the call before starting the microphone.");
+        return;
+      }
+      if (!response.ok) throw Error("Analysis unavailable");
+      const result = await response.json();
+      if (stopped) return;
+      state = result.context;
+      failures = 0;
+      result.stats.dropped += dropped;
+      result.stats.received += dropped;
+      result.stats.latency_ms = performance.now() - started;
+      report(result);
+    } catch {
+      if (stopped) return;
+      dropped++;
+      if (++failures >= 3)
+        fail("Live analysis could not reach the server. Check your connection and restart.");
+    } finally {
+      clearTimeout(timeout);
+      request = undefined;
+      const next = pending;
+      pending = undefined;
+      if (!stopped && next) void processWindow(next);
+    }
+  }
+  return {
+    push(frame: Int16Array) {
+      if (stopped) return;
+      for (let at = 0; at < frame.length;) {
+        const count = Math.min(size - used, frame.length - at);
+        buffer.set(frame.subarray(at, at + count), used);
+        used += count;
+        at += count;
+        if (used === size) {
+          if (request) {
+            if (pending) dropped++;
+            pending = buffer.slice();
+          } else void processWindow(buffer.slice());
+          buffer.copyWithin(0, hop);
+          used -= hop;
+        }
+      }
+    },
+    stop() {
+      stopped = true;
+      request?.abort();
+      pending = undefined;
+      state = undefined;
+      buffer.fill(0);
+    },
+  };
+}
+function capture(csrf: string) {
   let context: AudioContext | undefined,
     source: MediaStreamAudioSourceNode | undefined,
     node: AudioWorkletNode | undefined,
     socket: WebSocket | undefined,
+    windows: ReturnType<typeof microphoneWindows> | undefined,
     owned: MediaStream | undefined,
     closed = false;
   function stop() {
     closed = true;
+    windows?.stop();
     release(owned);
     if (node) node.port.onmessage = null;
     source?.disconnect();
@@ -83,9 +173,24 @@ function capture() {
       if (closed) return;
       if (context.sampleRate !== 16000)
         throw Error("The browser could not provide 16 kHz audio.");
-      const url = remote
-        ? "protection?source=remote&call=" + encodeURIComponent(id || "")
-        : "protection?source=microphone";
+      if (!remote) {
+        windows = microphoneWindows(csrf, onReport, onStop);
+        source = context.createMediaStreamSource(stream);
+        node = new AudioWorkletNode(context, "shield-capture", {
+          numberOfOutputs: 1, outputChannelCount: [1],
+        });
+        node.port.onmessage = ({ data }) => {
+          if (closed) return;
+          const frame = new Int16Array(data);
+          onFrame(frame);
+          windows?.push(frame);
+        };
+        source.connect(node);
+        node.connect(context.destination);
+        onOpen();
+        return;
+      }
+      const url = "protection?source=remote&call=" + encodeURIComponent(id || "");
       socket = new WebSocket(wsURL(url));
       socket.onclose = () => {
         if (!closed)
@@ -181,7 +286,7 @@ export default function Protection() {
   }
   function listen(remote: MediaStream | null = null) {
     if (driver.current) return;
-    const current = (driver.current = capture());
+    const current = (driver.current = capture(user?.csrf || ""));
     error("");
     wait(true);
     write("");
@@ -524,7 +629,7 @@ export default function Protection() {
             )}
             <small>
               {monitoring
-                ? "Analysis uses overlapping 4.04-second windows. Allow extra time for the first model load."
+                ? "Speak for at least five seconds. The first result may take longer while the models load."
                 : "Audio processing is idle."}
             </small>
           </article>
