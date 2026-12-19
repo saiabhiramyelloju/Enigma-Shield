@@ -356,3 +356,44 @@ def test_family_report_requires_consent_membership_and_active_request(accounts):
         db.get(Emergency, e["id"]).expires_at = now() - timedelta(seconds=1)
         db.commit()
     assert a.get(url).json()["report"] is None
+
+
+def test_family_audio_follows_report_access_and_expires(accounts):
+    import base64
+    from app.family import FamilyAudio
+
+    a, b, outsider = accounts(), accounts(), accounts()
+    connect(a, b)
+    result = a.post(
+        "/api/analyze/text", json={"text": danger, "input_type": "Audio"}
+    ).json()
+    raw = b"\x10\x00" * 12000
+    payload = dict(
+        analysis_id=result["id"],
+        summary="Please call independently",
+        share_report=True,
+        audio_pcm=base64.b64encode(raw).decode(),
+    )
+    for bad in ({"share_report": False}, {"audio_pcm": "invalid!"}):
+        assert a.post("/api/emergencies", json={**payload, **bad}).status_code == 422
+    e = a.post("/api/emergencies", json=payload).json()
+    path = "/api/emergencies/" + e["id"]
+    inbox = b.get("/api/emergencies").json()
+    item = next(x for x in inbox if x["id"] == e["id"])
+    assert item["has_audio"] and item["report"]["risk_score"] == result["risk_score"]
+    assert "audio_pcm" not in item
+    audio = path + "/audio"
+    assert outsider.get(audio).status_code == 404
+    clip = b.get(audio)
+    assert clip.headers["content-type"] == "audio/wav"
+    assert "no-store" in clip.headers["cache-control"]
+    with wave.open(io.BytesIO(clip.content)) as wav:
+        assert wav.getframerate() == 12000 and wav.readframes(12000) == raw
+    with Session() as db:
+        db.get(Emergency, e["id"]).expires_at = now() - timedelta(seconds=2)
+        db.commit()
+    assert b.get(audio).status_code == 404
+    assert not b.get(path).json()["has_audio"]
+    with Session() as db:
+        expire(db)
+        assert db.get(FamilyAudio, e["id"]) is None
