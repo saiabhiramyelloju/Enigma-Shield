@@ -255,7 +255,7 @@ export function Analyzer() {
           acoustic_receipt: inspection?.acoustic_receipt,
         });
         stage("Generating recommendations");
-        latest = { ...result, user: user.id };
+        latest = { ...result, user: user.id, recording: tab === "audio" ? file : null };
         await client.invalidateQueries({ queryKey: ["/dashboard"] });
         client.removeQueries({ queryKey: ["/analyses"], exact: true });
         nav("/results/" + (result.id || "private"));
@@ -445,6 +445,32 @@ function Highlight({ a }: { a: Item }) {
     </blockquote>
   );
 }
+async function familyClip(file: File) {
+  // Mono 12 kHz PCM keeps a two-minute JSON request below 4 MB.
+  const rate = 12000;
+  const input = await file.arrayBuffer();
+  const decoded = await new OfflineAudioContext(1, 1, rate)
+    .decodeAudioData(input)
+    .catch(() => { throw Error("Cannot prepare this recording. Try a WAV or MP3 file."); });
+  if (!decoded.length || decoded.length > rate * 120)
+    throw Error("Choose a recording up to two minutes long.");
+  const ctx = new OfflineAudioContext(1, decoded.length, rate);
+  const src = ctx.createBufferSource();
+  src.buffer = decoded;
+  src.connect(ctx.destination);
+  src.start();
+  const samples = (await ctx.startRendering()).getChannelData(0);
+  const bytes = new Uint8Array(samples.length * 2);
+  const view = new DataView(bytes.buffer);
+  for (let i = 0; i < samples.length; i++) {
+    view.setInt16(i * 2, Math.round(Math.max(-1, Math.min(1, samples[i])) * 32767), true);
+  }
+  const parts: string[] = [];
+  for (let i = 0; i < bytes.length; i += 8192)
+    parts.push(String.fromCharCode(...bytes.subarray(i, i + 8192)));
+  return btoa(parts.join(""));
+}
+
 export function Results() {
   const { id } = useParams(),
     { user, refresh } = useSession(),
@@ -455,8 +481,8 @@ export function Results() {
       : null;
   const q = useData("/analyses/" + id, id !== "private"),
     [include, set] = useState(false),
-    [summary, write] = useState(""),
-    [shareId, setShareId] = useState("");
+    [summary, write] = useState("");
+  const recording: File | null = own?.recording ?? null;
   const { run, notice, busy } = useTask();
   useEffect(
     () => () => {
@@ -541,43 +567,41 @@ export function Results() {
                     placeholder="Can you independently check whether everyone is safe?"
                   />
                 </label>
+                <FamilyReport preview report={{ ...a, voice_state: a.acoustic?.state }} />
                 <small>
-                  Your accepted circle will see your name and summary.
+                  Your accepted family circle will receive your name, summary and this
+                  report for up to five minutes. They can keep copies.
                 </small>
-                <label className="check">
-                  <input
-                    type="checkbox"
-                    checked={shareId === a.id}
-                    onChange={(event) => setShareId(event.target.checked ? a.id : "")}
-                  />
-                  Share analysis report with my family
-                </label>
-                {shareId === a.id && (
-                  <>
-                    <FamilyReport preview report={{ ...a, voice_state: a.acoustic?.state }} />
-                    <small>
-                      The report excludes original messages, transcripts and media.
-                      Access lasts up to five minutes. Recipients can keep downloads.
-                    </small>
-                  </>
+                {recording && (
+                  <p>
+                    Recording attached · {recording.name}. Sending creates a temporary
+                    playback copy on the server. Only share with permission.
+                  </p>
+                )}
+                {a.input_type === "Audio" && !recording && (
+                  <p>
+                    No recording is available from history or live mode. To include audio,{" "}
+                    <Link className="accent" to="/analyze?tab=audio">upload the recording and analyze again</Link>.
+                  </p>
                 )}
                 <button
                   className="btn"
                   disabled={busy || summary.trim().length < 5}
                   onClick={() =>
                     run(async () => {
+                      const audio = recording ? await familyClip(recording) : undefined;
                       await api("/emergencies", "POST", {
                         analysis_id: a.id,
                         summary,
-                        ...(shareId === a.id ? { share_report: true } : {}),
+                        share_report: true,
+                        audio_pcm: audio,
                       });
-                      setShareId("");
                       refresh();
                       nav("/verify");
                     })
                   }
                 >
-                  Request verification
+                  {busy ? "Working…" : recording ? "Send report and audio" : "Send report"}
                   <ArrowRight />
                 </button>
               </>
