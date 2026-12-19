@@ -122,7 +122,9 @@ export function History() {
     </article>
   );
 }
+import { useCalls } from "./calls";
 export function Family() {
+  const call = useCalls();
   const q = useData<Item[]>("/contacts"),
     { refresh } = useSession(),
     { run, notice, busy } = useTask();
@@ -155,6 +157,15 @@ export function Family() {
                     : "Invitation sent"}
               </small>
               <div className="actions">
+                {c.status === "Accepted" && (
+                  <button
+                    className="btn compact"
+                    disabled={!call.ready || !!call.info}
+                    onClick={() => call.dial(c.id, c.name)}
+                  >
+                    Call {c.name}
+                  </button>
+                )}
                 {c.status === "Pending" && c.incoming ? (
                   <>
                     <button

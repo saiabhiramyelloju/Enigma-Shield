@@ -1,0 +1,147 @@
+.protection {
+  scroll-margin-top: 1rem;
+}
+.protection h2,
+.protection h3 {
+  margin: 6px 0 0;
+}
+.voice-label,
+.voice-status,
+.alarm strong {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.voice-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.voice-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.voice-status span.on {
+  background: var(--primary);
+}
+.voice-status span + span {
+  margin-left: 8px;
+}
+.timer,
+.voice-grid strong {
+  font-variant-numeric: tabular-nums;
+}
+.studio .timer {
+  font-size: 24px;
+}
+.scope {
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(transparent 49%, var(--tint) 50%, transparent 51%),
+    repeating-linear-gradient(90deg, transparent 0 29px, var(--tint) 29px 30px),
+    radial-gradient(ellipse, var(--tint), transparent 75%), var(--bg);
+}
+.scope i {
+  min-width: 1px;
+  flex: 1;
+  border-radius: 10px;
+  background: var(--primary);
+  transition: height 0.15s linear;
+}
+.acoustic {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+article .acoustic {
+  background: var(--raised);
+}
+.acoustic strong {
+  font-size: 18px;
+}
+.acoustic details {
+  padding-bottom: 0;
+}
+.acoustic details p {
+  margin: 12px 0;
+}
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.voice-grid strong {
+  font-size: 17px;
+}
+.call-panel,
+.incoming,
+.consent {
+  border: 1px solid var(--primary);
+  border-radius: 18px;
+}
+.consent,
+.alarm {
+  background: var(--tint);
+  padding: 16px;
+}
+.alarm {
+  border: 1px solid var(--bad);
+  background: #ef444412;
+  border-radius: 16px;
+}
+.alarm strong {
+  color: var(--bad);
+}
+.alarm p {
+  color: var(--ink);
+}
+.incoming,
+.call-toast {
+  position: fixed;
+  inset: 20px 20px auto auto;
+  z-index: 50;
+  padding: 22px;
+  width: min(405px, 92vw);
+  box-shadow: 0 15px 55px #0005;
+  background: var(--panel);
+  color: var(--ink);
+  display: flex;
+}
+.incoming strong {
+  font-size: 19px;
+}
+#review,
+#verify {
+  scroll-margin-top: 24px;
+}
+@media (max-width: 650px) {
+  .scope {
+    padding: 10px;
+    gap: 2px;
+    height: 115px;
+  }
+  .incoming {
+    right: 4vw;
+  }
+  .protection .timer {
+    font-size: 20px;
+  }
+}

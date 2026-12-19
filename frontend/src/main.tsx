@@ -14,6 +14,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "motion/react";
 import {
   Bell,
+  AudioLines,
   LayoutDashboard,
   ScanLine,
   PanelLeft,
@@ -51,10 +52,14 @@ import {
   signout,
 } from "./pages";
 import "./styles.css";
+import { CallProvider } from "./calls";
+import "./protection.css";
+const Protection = lazy(() => import("./protection"));
 const Benchmark = lazy(() => import("./benchmark"));
 const links = [
   ["/dashboard", "Dashboard", LayoutDashboard],
   ["/analyze", "Scam Analyzer", ScanLine],
+  ["/live", "Live Protection", AudioLines],
   ["/family", "Family Trust Circle", UsersRound],
   ["/verify", "Verification Center", ShieldCheck],
   ["/history", "Analysis History", Clock],
@@ -321,34 +326,37 @@ function App() {
       }}
     >
       {user && online && <Live uid={user.id} />}
-      <Routes>
-        <Route
-          path="/"
-          element={online ? <Landing /> : <Navigate to="/analyze" />}
-        />
-        <Route path="/login" element={<Auth />} />
-        <Route path="/register" element={<Auth signup />} />
-        <Route element={<Frame />}>
-          <Route path="/demo" element={<Demo />} />
-          <Route path="/analyze" element={<Analyzer />} />
-          <Route element={<Private />}>
-            {Object.entries({
-              dashboard: <Dashboard />,
-              family: <Family />,
-              history: <History />,
-              verify: <Verification />,
-              alerts: <Alerts />,
-              privacy: <Preferences privacy />,
-              settings: <Preferences />,
-              sustainability: <Benchmark />,
-              "results/:id": <Results />,
-            }).map(([p, el]) => (
-              <Route path={"/" + p} key={p} element={el} />
-            ))}
+      <CallProvider>
+        <Routes>
+          <Route
+            path="/"
+            element={online ? <Landing /> : <Navigate to="/analyze" />}
+          />
+          <Route path="/login" element={<Auth />} />
+          <Route path="/register" element={<Auth signup />} />
+          <Route element={<Frame />}>
+            <Route path="/demo" element={<Demo />} />
+            <Route path="/analyze" element={<Analyzer />} />
+            <Route element={<Private />}>
+              {Object.entries({
+                live: <Protection />,
+                dashboard: <Dashboard />,
+                family: <Family />,
+                history: <History />,
+                verify: <Verification />,
+                alerts: <Alerts />,
+                privacy: <Preferences privacy />,
+                settings: <Preferences />,
+                sustainability: <Benchmark />,
+                "results/:id": <Results />,
+              }).map(([p, el]) => (
+                <Route path={"/" + p} key={p} element={el} />
+              ))}
+            </Route>
           </Route>
-        </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </CallProvider>
     </Session.Provider>
   );
 }

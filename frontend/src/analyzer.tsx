@@ -32,7 +32,11 @@ import {
 import { Auth } from "./auth";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "motion/react";
+import { AcousticCard } from "./acoustic";
 let latest: Item | null = null;
+export function liveResult(value: Item) {
+  latest = value;
+}
 export function forget() {
   latest = null;
 }
@@ -159,6 +163,7 @@ export function Analyzer() {
     media: File | null;
     text: string;
   } | null>(null);
+  const [inspection, inspect] = useState<Item | null>(null);
   const [msg, say] = useState(""),
     [screen, update] = useState(local("")),
     [show, login] = useState(false),
@@ -166,16 +171,20 @@ export function Analyzer() {
   const { run, busy, notice } = useTask();
   const media = useData("/privacy", !!user && online);
   function change(value: string) {
+    if (busy) return;
+    inspect(null);
     setTab(value);
     attach(null);
     set("");
     say("");
   }
   function choose(f: File) {
+    if (busy) return;
     if (f.size > (f.type.startsWith("image/") ? 5 : 10) * 1048576) {
       say("File too large. Choose a smaller file.");
       return;
     }
+    inspect(null);
     attach(f);
     set("");
     say("");
@@ -221,7 +230,7 @@ export function Analyzer() {
     }
     window.addEventListener("paste", paste);
     return () => window.removeEventListener("paste", paste);
-  }, [tab]);
+  }, [tab, busy]);
   function submit(extract = false) {
     if (!user) {
       login(true);
@@ -234,6 +243,7 @@ export function Analyzer() {
         body.set("file", file);
         stage("Extracting communication");
         const data = await api("/analyze/" + tab, "POST", body);
+        inspect(data);
         set(data.text);
         say(data.warning || "Check the extracted text before analyzing.");
       } else {
@@ -241,6 +251,7 @@ export function Analyzer() {
         const result = await api("/analyze/text", "POST", {
           text,
           input_type: tab[0].toUpperCase() + tab.slice(1),
+          acoustic_receipt: inspection?.acoustic_receipt,
         });
         stage("Generating recommendations");
         latest = { ...result, user: user.id };
@@ -336,7 +347,8 @@ export function Analyzer() {
             <FilePanel tab={tab} file={file} select={choose} />
             {tab === "audio" && (
               <small>
-                Speech authenticity · Experimental model unavailable
+                Speech assessment ·{" "}
+                {media.data?.deepfake || "Sign in to check availability"}
                 {media.data && !media.data.audio
                   ? " · Whisper Tiny offline. Enter a transcript below."
                   : ""}
@@ -347,10 +359,11 @@ export function Analyzer() {
               disabled={!file || busy || !online}
               onClick={() => submit(true)}
             >
-              {tab === "image" ? "Extract text" : "Transcribe recording"}
+              {tab === "image" ? "Extract text" : "Analyze recording"}
             </button>
           </>
         )}
+        {inspection?.acoustic && <AcousticCard info={inspection.acoustic} />}
         {msg && <p role="status">{msg}</p>}
         <div>
           <label>
@@ -474,7 +487,17 @@ export function Results() {
           </div>
           <Meter score={a.risk_score} />
         </div>
-        {a.text && <Highlight a={a} />}
+        {a.acoustic && <AcousticCard info={a.acoustic} />}
+        {a.text && (
+          <>
+            <h3>
+              {a.input_type === "Audio"
+                ? "Reviewed transcript"
+                : "Communication"}
+            </h3>
+            <Highlight a={a} />
+          </>
+        )}
         {a.amounts?.length > 0 && (
           <small>Amounts mentioned · {a.amounts.join(", ")}</small>
         )}

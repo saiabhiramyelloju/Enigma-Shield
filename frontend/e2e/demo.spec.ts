@@ -76,7 +76,12 @@ test("three independent sessions, two confirmations, denial, PDF and benchmark",
   await a.getByText("Run Live Benchmark").click();
   await done;
   await expect(a.getByText("ML calls avoided")).toBeVisible();
-  await expect(a.getByRole("table")).toContainText("60");
+  await expect(a.getByRole("table", { name: "Text benchmark" })).toContainText(
+    "60",
+  );
+  await expect(a.getByRole("table", { name: "Audio benchmark" })).toContainText(
+    "ms per call",
+  );
   await Promise.all([a, b, c].map((p) => p.close()));
 });
 test("OCR reads the actual fictional fixture", async ({ page }) => {

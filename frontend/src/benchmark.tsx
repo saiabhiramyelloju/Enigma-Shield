@@ -29,6 +29,7 @@ function percent(n: number | null) {
   return n == null ? "N/A" : n.toFixed(1) + "%";
 }
 export default function Benchmark() {
+  const audio = useData("/benchmarks/audio/reference").data;
   const q = useData("/sustainability"),
     { run, busy, notice } = useTask();
   if (!q.data) return <State q={q} />;
@@ -121,7 +122,7 @@ export default function Benchmark() {
             })}
           </div>
           <article>
-            <table>
+            <table aria-label="Text benchmark">
               <thead>
                 <tr>
                   <th>Per run</th>
@@ -159,6 +160,49 @@ export default function Benchmark() {
             Run both pipelines on this server. Results can vary with system
             load.
           </p>
+        </article>
+      )}
+      {audio && (
+        <article className="stack">
+          <div className="kicker">Recorded CPU benchmark · AASIST-L</div>
+          <h3>Skipping quiet windows</h3>
+          <p>
+            Four public ASVspoof clips with added quiet intervals ·{" "}
+            {audio.duration_s.toFixed(1)} seconds ·{" "}
+            {audio.model_bytes.toLocaleString()} bytes. Medians of three paired
+            runs on the development laptop.
+          </p>
+          <table aria-label="Audio benchmark">
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th>Continuous</th>
+                <th>Adaptive</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["windows", "Received"],
+                ["processed", "Processed"],
+                ["skipped", "Quiet / short"],
+                ["silent_skipped", "Silent subset"],
+                ["cpu_ms", "CPU · ms"],
+                ["memory_mb", "RSS · MiB"],
+                ["ms_per_call", "ms per call"],
+                ["real_time_factor", "Real-time factor"],
+              ].map(([k, title]) => (
+                <tr key={k}>
+                  <td>{title}</td>
+                  <td>{fmt(audio.continuous[k])}</td>
+                  <td>{fmt(audio.adaptive[k])}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <small>
+            Acoustic pipeline only. Memory is process RSS sampled at the end of
+            each pass.
+          </small>
         </article>
       )}
       <article>
