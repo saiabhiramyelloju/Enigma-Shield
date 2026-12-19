@@ -49,6 +49,7 @@ class Invite(Data):
 
 class RequestBody(Data):
     analysis_id: str
+    share_report: bool = Field(False, strict=True)
     summary: str = Field(min_length=5, max_length=240, pattern=r"\S")
 
 
@@ -153,7 +154,29 @@ def visible(uid):
     )
 
 
+def shared_report(db, e, uid, targets):
+    if (
+        not e.share_report
+        or e.status not in ("Pending", "Confirmed")
+        or e.expires_at <= now()
+        or (uid != e.user_id and uid not in targets)
+    ):
+        return None
+    a = db.get(Analysis, e.analysis_id)
+    if not a or a.user_id != e.user_id:
+        return None
+    return dict(
+        **fields(a, "input_type", "risk_score", "risk_level", "created_at"),
+        indicators=[
+            {key: item[key] for key in ("name", "reason", "points")}
+            for item in a.detected_indicators
+        ],
+        voice_state=(a.acoustic or {}).get("state") if a.input_type == "Audio" else None,
+    )
+
+
 def describe(db, e, uid):
+    targets = recipients(db, e.id)
     owned = e.user_id == uid
     votes = list(db.scalars(select(Response).where(Response.request_id == e.id)))
     return dict(
@@ -172,7 +195,8 @@ def describe(db, e, uid):
         owner=owned,
         analysis_id=e.analysis_id if owned else None,
         requester=db.get(User, e.user_id).full_name,
-        eligible=len(recipients(db, e.id)),
+        eligible=len(targets),
+        report=shared_report(db, e, uid, targets),
         confirmations=sum(v.response == "Confirm" for v in votes),
         mine=next((v.response for v in votes if v.trusted_user_id == uid), None),
         votes=[
@@ -219,6 +243,7 @@ def create(
         user_id=u.id,
         analysis_id=a.id,
         approved_summary=body.summary.strip(),
+        share_report=body.share_report,
         required_confirmations=2 if a.risk_score >= 60 else 1,
         created_at=when,
         expires_at=when + timedelta(minutes=5),
