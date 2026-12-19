@@ -10,7 +10,11 @@ from functools import lru_cache
 
 import numpy as np
 import psutil
-from fastapi import APIRouter, WebSocket
+import base64
+import binascii
+from fastapi import APIRouter, Depends, WebSocket
+from pydantic import Field
+from .security import Data, current, limit, require
 
 from . import calls, media
 from .ai import deepfake_detector as d
@@ -171,6 +175,48 @@ class Protection:
                 "real_time_factor": elapsed / (d.WINDOW / d.RATE),
             },
         }
+
+
+class MicWindow(Data):
+    pcm: str = Field(min_length=1, max_length=172268)
+    context: str | None = Field(None, max_length=131072)
+
+
+@router.post("/voice/window")
+async def mic_window(body: MicWindow, user=Depends(current)):
+    """One 16 kHz PCM microphone window. No server affinity or saved audio."""
+    person = user.id
+    limit(("voice-window", person), 48)
+    require(not calls.active.get(person), "End the call before monitoring the microphone.", 409)
+    try:
+        raw = base64.b64decode(body.pcm, validate=True)
+    except (ValueError, binascii.Error):
+        raw = b""
+    require(len(raw) == d.WINDOW * 2, "Expected a 64600-sample microphone window.", 422)
+    session = Protection()
+    scope = "mic-window:" + person
+    previous = receipts.verify(scope, body.context)
+    if previous:
+        session.recent.extend(previous["recent"])
+        session.text = previous["text"]
+        session.peak = previous["peak"]
+        session.sustained = previous["sustained"]
+        session.pressure = previous["pressure"]
+        session.stats.update(previous["stats"])
+    session.stats["received"] += 1
+    require(person not in active and len(active) < 2, "Analysis busy. Please retry.", 429)
+    active.add(person)
+    try:
+        x = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768
+        result = await session.evaluate(x, person)
+        result["context"] = receipts.issue(scope, {
+            "recent": list(session.recent), "text": session.text,
+            "peak": session.peak, "sustained": session.sustained,
+            "pressure": session.pressure, "stats": session.stats,
+        })
+        return result
+    finally:
+        active.discard(person)
 
 
 @router.websocket("/ws/protection")
