@@ -104,6 +104,7 @@ class Analysis(Row):
     classifier_result = C(S)
     model_version = C(S)
     processing_time = C(Float)
+    acoustic = C(JSON, nullable=True)
     __table_args__ = (CheckConstraint("risk_score between 0 and 100"),)
 
 

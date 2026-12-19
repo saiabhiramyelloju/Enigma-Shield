@@ -8,6 +8,13 @@ flowchart LR
  API --> Auth[Session and CSRF]
  API --> NLP[CPU text pipeline]
  API --> Media[Isolated temporary files]
+ Browser -->|WebRTC audio| Peer[Trusted member]
+ API -->|SDP, ICE and consent| Peer
+ Media --> Detector[AASIST-L]
+ API --> Live[Bounded PCM queue]
+ Live --> Detector
+ Live --> ASR[Whisper Tiny worker]
+ ASR --> NLP
  Media --> OCR[Tesseract]
  Media --> Audio[Whisper Tiny subprocess]
  API --> Reports[ReportLab]

@@ -4,7 +4,7 @@ from importlib.util import find_spec
 from threading import BoundedSemaphore
 from fastapi import UploadFile, HTTPException
 from PIL import Image, ImageOps
-import av
+from .ai import deepfake_detector as detector
 from .ai.engine import ROOT
 from .security import require
 
@@ -15,13 +15,17 @@ media_slot = BoundedSemaphore(1)
 
 
 def availability():
+    acoustic = detector.available()
     return dict(
         ocr=bool(
             shutil.which("tesseract")
             or (OCR.parent / "node_modules/tesseract.js").exists()
         ),
         audio=bool(find_spec("faster_whisper") and (VOICE / "model.bin").exists()),
-        deepfake="Experimental model unavailable",
+        deepfake="AASIST-L · Experimental"
+        if acoustic
+        else "AASIST-L · Model unavailable",
+        acoustic=acoustic,
     )
 
 
@@ -52,47 +56,42 @@ def image(data, tmp):
 def audio(data, tmp, ext):
     path = tmp / ("voice." + ext)
     path.write_bytes(data)
-    with av.open(
-        str(path),
-        options={
-            "protocol_whitelist": "file",
-            "format_whitelist": "wav,mp3,mov,ogg,matroska,webm",
-        },
-    ) as stream:
-        expected = {
-            "wav": "wav",
-            "mp3": "mp3",
-            "m4a": "mov",
-            "webm": "matroska",
-            "ogg": "ogg",
-        }
-        require(
-            expected[ext] in stream.format.name.split(",")
-            and len(stream.streams.audio) == 1
-            and not stream.streams.video,
-            "Use one audio track in a supported container.",
-            422,
-        )
-        elapsed = 0
-        for frame in stream.decode(audio=0):
-            elapsed += frame.samples / frame.sample_rate
-            require(
-                elapsed <= 120.01, "Recordings must be two minutes or shorter.", 422
+    try:
+        x = detector.decode(path, ext)
+    except ValueError:
+        raise HTTPException(422, "Use a valid audio recording up to two minutes long.")
+    acoustic = detector.analyze_audio(x)
+    data = {"acoustic": acoustic, "text": "", "warning": None}
+    if not availability()["audio"]:
+        if acoustic["state"] in (detector.OFF, detector.SHORT):
+            raise HTTPException(
+                503, "Whisper Tiny unavailable. Enter a transcript manually."
             )
-        require(elapsed > 0, "No audio found.", 422)
-    require(
-        availability()["audio"],
-        "Whisper Tiny is not installed. Type a transcript or use the local installer.",
-        503,
-    )
-    result = subprocess.run(
-        [sys.executable, str(ROOT / "app/transcribe.py"), str(path), str(VOICE)],
-        capture_output=True,
-        timeout=150,
-        check=True,
-        env={**os.environ, "HF_HUB_OFFLINE": "1", "PYTHONIOENCODING": "utf-8"},
-    )
-    return json.loads(result.stdout)
+        data["warning"] = (
+            "Whisper unavailable. Review the acoustic result or enter a transcript."
+        )
+        return data
+    if acoustic["state"] == detector.SHORT and acoustic["quality"] in (
+        "Silent",
+        "No speech",
+    ):
+        data["warning"] = "No speech detected. Check the recording."
+        return data
+    try:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "app/transcribe.py"), str(path), str(VOICE)],
+            capture_output=True,
+            timeout=150,
+            check=True,
+            env={**os.environ, "HF_HUB_OFFLINE": "1", "PYTHONIOENCODING": "utf-8"},
+        )
+        value = json.loads(result.stdout).strip()
+        data["text"] = value[:5000]
+        if len(value) < 20 or len(value) > 5000:
+            data["warning"] = "Check the transcript for missing speech."
+    except (subprocess.SubprocessError, ValueError):
+        data["warning"] = "Transcription unavailable. Enter the words manually."
+    return data
 
 
 def extract(file: UploadFile, kind):
@@ -116,11 +115,9 @@ def extract(file: UploadFile, kind):
         data = file.file.read(MAX + 1)
         require(0 < len(data) <= MAX, "Use a non-empty file up to 10 MB.", 413)
         with tempfile.TemporaryDirectory(prefix="enigma-") as tmp:
-            value = (
-                image(data, Path(tmp))
-                if kind == "image"
-                else audio(data, Path(tmp), ext)
-            ).strip()
+            if kind == "audio":
+                return audio(data, Path(tmp), ext)
+            value = image(data, Path(tmp)).strip()
             return {
                 "text": value[:5000],
                 "warning": "Extraction may be incomplete. Check and edit the text."

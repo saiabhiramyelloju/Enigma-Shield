@@ -24,6 +24,12 @@ See [local OpenAPI](http://127.0.0.1:8000/docs) for schemas. Prefix routes with 
 | POST | /benchmarks | Measure both pipelines |
 | GET, PATCH | /privacy | Capabilities and preferences |
 | DELETE, GET | /privacy/history, /privacy/export | Clear or export saved metadata |
+| GET | /voice/settings | Available models and ICE configuration |
+| GET | /benchmarks/audio/reference | Recorded paired benchmark medians |
+| WS | /ws/calls | Authenticated trusted-contact signaling and analysis consent |
+| WS | /ws/protection | Microphone or authorized incoming PCM to live assessments |
 | WS | /ws/notifications | Same-origin authenticated refresh hints and heartbeat |
+
+Audio extraction and live assessments include an acoustic object and a 30-minute owner-bound acoustic_receipt. Include that receipt in an Audio submission to /analyze/text for reports. See [protocol details](VOICE_PROTECTION.md).
 
 Errors carry a detail string. Invalid or expired credentials return 401. Access checks use 403 or 404. Conflicts and duplicates use 409, payload limits 413, validation 422, throttling 429 and missing dependencies 503. PDF responses use application/pdf. Client dates are localized for display.

@@ -31,4 +31,4 @@ run(python, "scripts/database.py")
 for args in [["-m", "alembic", "upgrade", "head"], ["-m", "app.ai.train"], ["seed.py"]]:
     run(python, *args, cwd=root / "backend")
 run(npm, "run", "build", cwd=root / "frontend")
-print("Ready. See README.md for the optional Whisper Tiny and Chromium installations.")
+print("Ready. See README.md for the optional AASIST-L, Whisper Tiny and Chromium installations.")

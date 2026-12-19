@@ -6,13 +6,13 @@ The .env file contains WEB_HOST, WEB_PORT, API_PORT, PG_PORT, APP_SECRET, PG_PAS
 
 ## Independent devices
 
-Three separate browser profiles are the quickest demo. Ordinary tabs share a session and multiple private tabs can share one too. For a trusted Wi-Fi demonstration with fictional data, stop the app and set WEB_HOST to the laptop's private IPv4 address and PUBLIC_ORIGIN to the corresponding exact web origin, for example `http://192.168.1.20:5173`. Restart and open that same URL on all devices. Use your actual address from ipconfig. Only expose the frontend on a private, trusted network. Keep API and database listeners on loopback. Restore WEB_HOST=127.0.0.1 and remove the extra origin afterward. Plain LAN HTTP lacks transport protection. Use a trusted HTTPS reverse proxy for private content or PWA installation.
+Three separate browser profiles are the quickest demo. Ordinary tabs share a session and multiple private tabs can share one too. Live Protection requires trusted HTTPS on a LAN. See [voice setup](VOICE_PROTECTION.md). For a text-only trusted Wi-Fi demonstration with fictional data, stop the app and set WEB_HOST to the laptop's private IPv4 address and PUBLIC_ORIGIN to the corresponding exact web origin, for example `http://192.168.1.20:5173`. Restart and open that same URL on all devices. Use your actual address from ipconfig. Only expose the frontend on a private, trusted network. Keep API and database listeners on loopback. Restore WEB_HOST=127.0.0.1 and remove the extra origin afterward. Plain LAN HTTP lacks transport protection. Use a trusted HTTPS reverse proxy for private content or PWA installation.
 
 For an authorized USB-connected Android device, an alternative is `adb -s SERIAL reverse tcp:5173 tcp:5173`, then open `http://localhost:5173` on that device. Select the intended serial first. Remove the forwarding with `adb -s SERIAL reverse --remove tcp:5173`. This option needs an authorized device and was not exercised.
 
 ## Install and share
 
-Use a compatible browser on localhost or trusted HTTPS. On HTTPS enable SECURE_COOKIES=1 and set PUBLIC_ORIGIN to the exact HTTPS origin. Forward the WebSocket upgrade for /api/ws/notifications. Serve the production build at the origin root. Open it once online and use the browser's Install app command. After asset caching, disconnect and open Analyze to check local screening. Server analysis, reports and family responses require connectivity.
+Use a compatible browser on localhost or trusted HTTPS. On HTTPS enable SECURE_COOKIES=1 and set PUBLIC_ORIGIN to the exact HTTPS origin. Forward the WebSocket upgrade for all /api/ws/ routes. Serve the production build at the origin root. Open it once online and use the browser's Install app command. After asset caching, disconnect and open Analyze to check local screening. Server analysis, reports and family responses require connectivity.
 
 On supported Android browsers share selected fictional text, a PNG or a short supported recording from another app. Choose Enigma Shield, then Open for review. Confirm that no network assessment starts until explicitly submitted. Check Discard and refresh behavior. Share targets vary by browser and source app. Manual paste and upload remain available. Chromium form handoff was tested. Native Android share-sheet registration was not.
 
@@ -25,4 +25,4 @@ python scripts/configure.py
 docker compose up --build
 ```
 
-The deployment uses an internal PostgreSQL 17 service and named volume, a non-root FastAPI process with native Tesseract, and nginx serving the production build with an HTTP and WebSocket proxy. Published ports bind to loopback. Use `docker compose down` to stop without deleting the volume. The container does not include optional Whisper weights. Compose and Linux setup were authored but not executed on the Windows host. Do not deploy this demo publicly.
+The deployment uses an internal PostgreSQL 17 service and named volume, a non-root FastAPI process with native Tesseract, and nginx serving the production build with an HTTP and WebSocket proxy. Published ports bind to loopback. Use `docker compose down` to stop without deleting the volume. The container does not include optional audio models. Compose and Linux setup were authored but not executed on the Windows host. Do not deploy this demo publicly.

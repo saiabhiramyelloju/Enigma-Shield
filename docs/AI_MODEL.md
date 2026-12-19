@@ -29,4 +29,4 @@ flowchart TD
 
 Confusion matrices in [[TN, FP], [FN, TP]] order were [[25, 11], [12, 12]] and [[18, 18], [7, 17]]. The last Windows setup produced a 28,847-byte artifact with mean held-out inference time of 1.727 ms. Latency changes between runs. These figures describe the classifier alone. The separate benchmark measures the entire review decision.
 
-Synthetic variants have correlated language and a small number of independent scenarios. Results do not establish real-world fraud accuracy, multilingual robustness or probability calibration. Voice and image extraction introduce additional errors. Audio authenticity remains unknown.
+Synthetic variants have correlated language and a small number of independent scenarios. Results do not establish real-world fraud accuracy, multilingual robustness or probability calibration. Voice and image extraction introduce additional errors. [AASIST-L](VOICE_PROTECTION.md) independently checks for synthetic speech. Neither result authenticates the speaker.

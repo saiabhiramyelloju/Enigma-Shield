@@ -5,7 +5,7 @@ Family Emergency Scams – How the Scam Works (Voice-Cloning Warning) – US Fed
 
 *A familiar voice isn't always a familiar person.*
 
-Screen a message, review the language that raised concern and share a short, approved summary with people who can check the story independently. High-risk claims need two distinct accepted contacts. A denial triggers a conflict. No financial accounts, calls or private messaging apps are accessed.
+Screen a message, review the language that raised concern and share a short, approved summary with people who can check the story independently. High-risk claims need two distinct accepted contacts. A denial triggers a conflict. Live Protection analyzes a microphone or a consenting participant in an Enigma Shield voice call. It has no access to outside calls, private messaging apps or financial accounts.
 
 ## Run on Windows
 
@@ -43,18 +43,25 @@ Choose **Possible impersonation**, analyze the message and write a short summary
 
 The scripts install a Tesseract WebAssembly runtime with local English trained data. Restore it with `npm ci --prefix scripts` when the private database is stopped. Native Tesseract on PATH takes precedence. On Debian or Ubuntu an optional native install is `sudo apt install tesseract-ocr tesseract-ocr-eng`.
 
-Whisper Tiny is separate from setup. These commands fetch public weights once, with no recording supplied.
+For voice protection, install the CPU dependencies and both optional models after setup. On an existing installation, stop the app first. The commands below also apply the additive migration without retraining or reseeding.
 
 ```powershell
-.\.venv\Scripts\python -m pip install -r backend/requirements-audio.lock
+.\.venv\Scripts\python -m pip install -r backend/requirements-protection.txt
 .\.venv\Scripts\python scripts/install_voice.py
+.\.venv\Scripts\python scripts/install_detector.py
+.\.venv\Scripts\python scripts/database.py
+Push-Location backend
+..\.venv\Scripts\python -m alembic upgrade head
+Pop-Location
+npm --prefix frontend run build
+.\start.ps1
 ```
 
-On Linux substitute `.venv/bin/python`. Restart the server. Without Whisper, type a transcript. No licensed, evaluated synthetic-speech detector is bundled. The app reports **Experimental model unavailable**. There is no installation command or synthetic confidence score for that feature.
+On Linux substitute `.venv/bin/python`. Select **Live Protection** or **Scam Analyzer → Voice**. The optional AASIST-L model provides an experimental speech assessment. Without Whisper you can enter a transcript. See [voice protection](docs/VOICE_PROTECTION.md) for the call walkthrough, HTTPS, public evaluation files, error rates and measurements.
 
 ## Reproduce the checks
 
-Keep the app running. The backend suite uses a unique temporary PostgreSQL schema. Browser checks add fictional data to the seeded accounts.
+Keep the app running. The backend suite uses a unique temporary PostgreSQL schema. Browser checks add fictional data to the seeded accounts. For the full voice suite install both models and run the public sample fetcher described in [voice protection](docs/VOICE_PROTECTION.md).
 
 ```powershell
 Set-Location backend

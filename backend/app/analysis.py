@@ -16,6 +16,9 @@ from .db import (
 )
 from .security import Data, current, require, limit
 from .ai.engine import assess, workers, MODEL
+from .ai import receipts
+import json
+from .ai.engine import ROOT
 from .ai.benchmark import benchmark, mutex
 from .family import fields, people, visible
 from .media import extract, availability
@@ -28,6 +31,7 @@ router = APIRouter(prefix="/api")
 class Message(Data):
     text: str = Field(min_length=2, max_length=5000, pattern=r"\S")
     input_type: Literal["Text", "Image", "Audio"] = "Text"
+    acoustic_receipt: str | None = Field(None, max_length=8192)
 
 
 class Settings(Data):
@@ -59,6 +63,7 @@ def summary(a):
             "created_at",
         ),
         indicators=a.detected_indicators,
+        acoustic=a.acoustic,
     )
 
 
@@ -93,6 +98,9 @@ def analyze(body: Message, u: User = Depends(current), db: Session = Depends(dat
     a = Analysis(
         user_id=u.id,
         input_type=body.input_type,
+        acoustic=receipts.verify(u.id, body.acoustic_receipt)
+        if body.input_type == "Audio"
+        else None,
         risk_score=r["risk_score"],
         risk_level=r["risk_level"],
         detected_indicators=[
@@ -124,7 +132,10 @@ def upload(
     kind: Literal["audio", "image"], file: UploadFile, u: User = Depends(current)
 ):
     limit(("media", u.id), 10)
-    return extract(file, kind)
+    data = extract(file, kind)
+    if kind == "audio":
+        data["acoustic_receipt"] = receipts.issue(u.id, data["acoustic"])
+    return data
 
 
 @router.get("/analyses")
@@ -256,6 +267,19 @@ def pack(b):
         baseline=b.baseline_results,
         adaptive=b.adaptive_results,
         **b.environment_metadata,
+    )
+
+
+@router.get("/benchmarks/audio/reference")
+def reference_audio(u: User = Depends(current)):
+    file = ROOT / "model_artifacts/voice_evaluation.json"
+    if not file.exists():
+        return None
+    result = json.loads(file.read_text())
+    return dict(
+        **result["comparison"]["medians"],
+        model_bytes=result["model_bytes"],
+        duration_s=result["comparison"]["duration_s"],
     )
 
 

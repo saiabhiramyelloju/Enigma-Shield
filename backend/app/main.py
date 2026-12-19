@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy import event, text
 from sqlalchemy.exc import IntegrityError
-from . import analysis, security, family, mail
+from . import analysis, security, family, mail, calls, live
 from .db import Session
 from .media import MAX
 
@@ -57,7 +57,7 @@ async def life(app):
 
 
 app = FastAPI(title="Enigma Shield", lifespan=life)
-for r in [security.router, family.router, analysis.router]:
+for r in [security.router, family.router, analysis.router, calls.router, live.router]:
     app.include_router(r)
 
 

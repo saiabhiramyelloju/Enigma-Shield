@@ -25,6 +25,10 @@ try:
                 "--port",
                 api,
                 "--no-access-log",
+                "--ws-max-size",
+                "65536",
+                "--ws-max-queue",
+                "8",
             ],
             cwd=root / "backend",
         )

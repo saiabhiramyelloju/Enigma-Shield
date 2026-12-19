@@ -50,6 +50,19 @@ def pdf(a, status, transcript=None):
         add(f"{item['name']} (+{item['points']})  {item['reason']}")
     if not a.detected_indicators:
         add("No matching indicators. This does not establish safety.")
+    if a.acoustic:
+        info = a.acoustic
+        add("Experimental acoustic review", 16)
+        add(f"{info['model']} / {info['version']}    {info['state']}")
+        raw = info.get("raw_score")
+        add(
+            f"Quality: {info['quality']}    Median bona fide logit: {round(raw, 4) if raw is not None else 'unavailable'}"
+        )
+        add(info["explanation"])
+        add(
+            "Logits are uncalibrated. Compression, unfamiliar languages and new generators can cause errors. Voice analysis cannot establish identity. Language risk is scored separately.",
+            10,
+        )
     add("Recommended action", 16)
     add(
         "Pause. Call a known number and check independently with "
@@ -57,7 +70,7 @@ def pdf(a, status, transcript=None):
         + ". Do not act on conflicting information."
     )
     add(
-        f"Text model: {a.model_version or 'unavailable'} / {a.classifier_result}. Trained on synthetic English. This score is not a fraud probability or proof of identity. Speech authenticity is not assessed.",
+        f"Text model: {a.model_version or 'unavailable'} / {a.classifier_result}. Trained on synthetic English. This score is not a fraud probability or proof of identity. Voice evidence, if available, is separate.",
         10,
     )
     add(

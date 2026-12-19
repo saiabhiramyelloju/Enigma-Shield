@@ -22,7 +22,7 @@ The standalone model reached 58.33% accuracy on 60 synthetic held-out variants. 
 The measured adaptive pipeline flagged six benign examples. Genuine emergencies can involve pressure. The app asks for factual checks, avoids accusations and permits an unable-to-verify response.
 
 **Does it recognize cloned voices?**  
-No. Whisper transcribes speech. A reliable synthetic-speech detector would require licensed weights and representative evaluation. A convincing voice never substitutes for verification.
+AASIST-L screens for possible synthetic speech. Whisper transcribes it independently. [Our small evaluation](VOICE_PROTECTION.md) found errors after compression and during browser playback. A convincing voice never substitutes for verification.
 
 **Is computation always cheaper?**  
 No. The controlled adaptive run used fewer calls and lower median CPU time, while P95 latency and sampled memory were slightly higher. The live run can vary.

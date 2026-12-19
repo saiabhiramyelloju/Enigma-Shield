@@ -14,7 +14,7 @@ flowchart LR
  H --> I[Compare compute and errors]
 ```
 
-The default ML_THRESHOLD is 10 points. An emergency-only match or specific payment and coercion terms can also route a message for classification. If the local model is absent, rule screening continues. Review-only routing can miss threats where the language carries no matching cue. Tune with representative validation data before relying on the result. OCR and speech processing only run for their corresponding submissions. Whisper runs in a time-limited subprocess using INT8 where supported and releases memory on exit. Static PWA assets are cached. The API does not receive each keystroke.
+The default ML_THRESHOLD is 10 points. An emergency-only match or specific payment and coercion terms can also route a message for classification. If the local model is absent, rule screening continues. Review-only routing can miss threats where the language carries no matching cue. Tune with representative validation data before relying on the result. OCR and uploaded speech processing only run for their corresponding submissions. Live capture requires an explicit start or consent and uses cached workers. Upload transcription runs in a time-limited subprocess using INT8 where supported and releases memory on exit. Static PWA assets are cached. The API does not receive each keystroke.
 
 For a repeatable comparison run `python -m app.ai.benchmark` in backend or use Run Live Benchmark. One warm-up per pipeline precedes five measured passes per mode. The first mode alternates between pairs. Both see the same 60 held-out rows in identical order and use the same positive decision threshold of 30. Baseline includes the same rules plus an ML call on every message.
 
@@ -23,3 +23,5 @@ Medians summarize each metric independently. Wall time uses perf_counter and pro
 For calls and CPU, reduction is 100 × (baseline − adaptive) / baseline. A zero baseline yields unavailable. Negative reductions are retained. Quality uses known synthetic labels. The comparison does not establish lower electricity consumption. Energy measurement unavailable on this device.
 
 Potential contributions include efficient workload design for SDG 7, accessible CPU infrastructure for SDG 9, deliberate use of compute and storage for SDG 12, and measurement groundwork for SDG 13. Electrical and carbon claims would need calibrated power readings, a defined boundary, an idle baseline and appropriate grid factors.
+
+The [paired audio experiment](VOICE_PROTECTION.md) measures processing with and without silence skipping on identical input. The Sustainability page displays recorded medians separately from the text benchmark.
