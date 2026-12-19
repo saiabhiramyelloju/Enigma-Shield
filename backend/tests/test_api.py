@@ -321,3 +321,38 @@ def test_groups():
     d = dataset()
     assert d.groupby("group").split.nunique().max() == 1
     assert d.text.nunique() >= 300
+
+
+def test_family_report_requires_consent_membership_and_active_request(accounts):
+    a, b, c = accounts(), accounts(), accounts()
+    key = connect(a, b)
+    private = create(a)
+    assert b.get("/api/emergencies/" + private["id"]).json()["report"] is None
+    result = a.post("/api/analyze/text", json={"text": danger}).json()
+    e = a.post(
+        "/api/emergencies",
+        json={
+            "analysis_id": result["id"],
+            "summary": "Please check the situation",
+            "share_report": True,
+        },
+    ).json()
+    url = "/api/emergencies/" + e["id"]
+    view = b.get(url).json()
+    assert view["analysis_id"] is None
+    report = view["report"]
+    assert report["risk_score"] == result["risk_score"]
+    assert set(report) == {
+        "risk_level", "risk_score", "input_type", "created_at", "indicators", "voice_state"
+    }
+    assert report["indicators"]
+    assert all(set(i) == {"name", "reason", "points"} for i in report["indicators"])
+    assert "Amma" not in str(report)
+    assert b.get("/api/analyses/" + result["id"] + "/report").status_code == 404
+    assert c.get(url).status_code == 404
+    a.delete("/api/contacts/" + key)
+    assert b.get(url).status_code == 404
+    with Session() as db:
+        db.get(Emergency, e["id"]).expires_at = now() - timedelta(seconds=1)
+        db.commit()
+    assert a.get(url).json()["report"] is None
