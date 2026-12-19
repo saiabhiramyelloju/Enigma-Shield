@@ -246,6 +246,37 @@ export function Family() {
     </div>
   );
 }
+function FamilyRecording({ requestId }: { requestId: string }) {
+  const [url, setUrl] = useState("");
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    let local = "";
+    api("/emergencies/" + requestId + "/audio", "GET", undefined, true)
+      .then((clip: Blob) => {
+        if (!active) return;
+        local = URL.createObjectURL(clip);
+        setUrl(local);
+      })
+      .catch(() => { if (active) setFailed(true); });
+    return () => {
+      active = false;
+      if (local) URL.revokeObjectURL(local);
+    };
+  }, [requestId]);
+  return (
+    <section className="stack">
+      <strong>Listen to the shared recording</strong>
+      {failed ? (
+        <p role="alert">Recording unavailable. Check the request with your family directly.</p>
+      ) : url ? (
+        <audio aria-label="Family recording" controls preload="metadata" style={{width:"100%"}} src={url} onError={() => setFailed(true)} />
+      ) : <small>Loading recording…</small>}
+      <small>Audio supplied by the sender. A familiar voice cannot prove identity.</small>
+    </section>
+  );
+}
+
 function RequestCard({ e }: { e: Item }) {
   const { run, busy, notice } = useTask(),
     { refresh } = useSession();
@@ -301,9 +332,13 @@ function RequestCard({ e }: { e: Item }) {
       )}
       <h3>{e.approved_summary}</h3>
       {active && (e.report ? (
-        <FamilyReport report={e.report} />
+        <>
+          {e.has_audio ? <FamilyRecording requestId={e.id} /> :
+            e.report.input_type === "Audio" && <small>No recording was attached.</small>}
+          <FamilyReport report={e.report} />
+        </>
       ) : (
-        <small>Summary only · No report shared</small>
+        <small>No report or audio attached. Ask the sender to start a new analysis and share the report.</small>
       ))}
       <p>
         {e.confirmations} of {e.required_confirmations} confirmations ·{" "}
@@ -397,8 +432,7 @@ export function Verification() {
         q.data.map((e) => <RequestCard key={e.id} e={e} />)
       ) : (
         <article>
-          No requests yet. Start with an analysis, then approve a short summary
-          to share.
+          No requests yet. Start with an analysis, then review the report and summary before sending.
         </article>
       )}
     </div>
@@ -485,8 +519,9 @@ export function Preferences({ privacy = false }: { privacy?: boolean }) {
             <p>
               Preliminary screening stays in your browser. The configured server
               processes submitted messages and deletes temporary media after
-              extraction. No external AI services. Only approved summaries are
-              shared.
+              extraction. Sending a family request shares your summary and risk
+              report. Voice uploads also share a temporary playback copy with
+              your accepted circle for up to five minutes.
             </p>
             <details>
               <summary>Email preview</summary>
