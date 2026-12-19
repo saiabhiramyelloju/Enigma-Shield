@@ -445,6 +445,22 @@ function Highlight({ a }: { a: Item }) {
     </blockquote>
   );
 }
+function RecordingPreview({ file }: { file: File }) {
+  const [url, updateUrl] = useState("");
+  useEffect(() => {
+    const objectUrl = URL.createObjectURL(file);
+    updateUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [file]);
+  return (
+    <section className="stack">
+      <strong>Recording attached · {file.name}</strong>
+      {url && <audio controls aria-label="Preview recording" src={url} style={{width:"100%"}} />}
+      <small>Check the recording before sending. A temporary playback copy is shared with your accepted circle. Only share with permission.</small>
+    </section>
+  );
+}
+
 async function familyClip(file: File) {
   // Mono 12 kHz PCM keeps a two-minute JSON request below 4 MB.
   const rate = 12000;
@@ -555,7 +571,18 @@ export function Results() {
                 ? "Conflict · Possible impersonation. Do not act."
                 : a.status}
             </strong>
-            {["Not requested", "Cancelled", "Expired"].includes(a.status) ? (
+            {["Not requested", "Cancelled", "Expired"].includes(a.status) &&
+            a.input_type === "Audio" && !recording ? (
+              <section className="stack">
+                <strong>Recording required</strong>
+                <p>
+                  This result has no recording attached. Live mode and saved reports
+                  do not retain audio. Upload the original file, analyze it and send
+                  both from the new results page.
+                </p>
+                <Link className="btn" to="/analyze?tab=audio">Upload recording</Link>
+              </section>
+            ) : ["Not requested", "Cancelled", "Expired"].includes(a.status) ? (
               <>
                 <label>
                   Summary to share
@@ -572,30 +599,21 @@ export function Results() {
                   Your accepted family circle will receive your name, summary and this
                   report for up to five minutes. They can keep copies.
                 </small>
-                {recording && (
-                  <p>
-                    Recording attached · {recording.name}. Sending creates a temporary
-                    playback copy on the server. Only share with permission.
-                  </p>
-                )}
-                {a.input_type === "Audio" && !recording && (
-                  <p>
-                    No recording is available from history or live mode. To include audio,{" "}
-                    <Link className="accent" to="/analyze?tab=audio">upload the recording and analyze again</Link>.
-                  </p>
-                )}
+                {recording && <RecordingPreview file={recording} />}
                 <button
                   className="btn"
                   disabled={busy || summary.trim().length < 5}
                   onClick={() =>
                     run(async () => {
                       const audio = recording ? await familyClip(recording) : undefined;
-                      await api("/emergencies", "POST", {
+                      const sent = await api("/emergencies", "POST", {
                         analysis_id: a.id,
                         summary,
                         share_report: true,
                         audio_pcm: audio,
                       });
+                      if (recording && !sent.has_audio)
+                        throw Error("Recording unavailable. Cancel this request in Verification Center and analyze the file again.");
                       refresh();
                       nav("/verify");
                     })
