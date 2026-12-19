@@ -266,6 +266,10 @@ def create(
     )
     require(a, "Analysis unavailable.", 404)
     clip = None
+    if a.input_type == "Audio":
+        require(body.share_report and body.audio_pcm,
+                "Voice verification requires both the report and recording. "
+                "Upload the audio again and choose Send report and audio.", 422)
     if body.audio_pcm is not None:
         require(body.share_report and a.input_type == "Audio",
                 "Audio must accompany a voice report.", 422)
