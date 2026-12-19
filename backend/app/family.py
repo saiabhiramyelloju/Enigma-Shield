@@ -1,3 +1,10 @@
+import base64
+import binascii
+import io
+import wave
+from fastapi.responses import Response as AudioResponse
+from sqlalchemy import Column, ForeignKey, LargeBinary, String, delete
+from .db import Base
 from datetime import timedelta
 from typing import Literal
 from fastapi import Depends, APIRouter
@@ -47,7 +54,32 @@ class Invite(Data):
     ]
 
 
+class FamilyAudio(Base):
+    __tablename__ = "emergency_audio"
+    request_id = Column(String(32), ForeignKey("emergency_requests.id", ondelete="CASCADE"), primary_key=True)
+    pcm = Column(LargeBinary, nullable=False)
+
+
+def decode_clip(value):
+    try:
+        raw = base64.b64decode(value, validate=True)
+    except (ValueError, binascii.Error):
+        raw = b""
+    require(0 < len(raw) <= 2880000 and len(raw) % 2 == 0,
+            "Invalid audio. Use a recording up to two minutes.", 422)
+    return raw
+
+
+def as_wav(raw):
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as out:
+        out.setparams((1, 2, 12000, 0, "NONE", "not compressed"))
+        out.writeframes(raw)
+    return buf.getvalue()
+
+
 class RequestBody(Data):
+    audio_pcm: str | None = Field(None, max_length=3840000)
     analysis_id: str
     share_report: bool = Field(False, strict=True)
     summary: str = Field(min_length=5, max_length=240, pattern=r"\S")
@@ -132,7 +164,17 @@ def announce(db, e, message):
         notify(db, p, message, e.id)
 
 
+def purge_audio(db):
+    closed = select(Emergency.id).where(or_(
+        Emergency.expires_at <= now(),
+        Emergency.status.notin_(("Pending", "Confirmed")),
+    ))
+    db.execute(delete(FamilyAudio).where(FamilyAudio.request_id.in_(closed))
+               .execution_options(synchronize_session=False))
+
+
 def expire(db):
+    purge_audio(db)
     for e in db.scalars(
         select(Emergency)
         .where(Emergency.status == "Pending", Emergency.expires_at <= now())
@@ -177,6 +219,7 @@ def shared_report(db, e, uid, targets):
 
 def describe(db, e, uid):
     targets = recipients(db, e.id)
+    report = shared_report(db, e, uid, targets)
     owned = e.user_id == uid
     votes = list(db.scalars(select(Response).where(Response.request_id == e.id)))
     return dict(
@@ -196,7 +239,10 @@ def describe(db, e, uid):
         analysis_id=e.analysis_id if owned else None,
         requester=db.get(User, e.user_id).full_name,
         eligible=len(targets),
-        report=shared_report(db, e, uid, targets),
+        report=report,
+        has_audio=bool(report and report["input_type"] == "Audio" and db.scalar(
+            select(FamilyAudio.request_id).where(FamilyAudio.request_id == e.id)
+        )),
         confirmations=sum(v.response == "Confirm" for v in votes),
         mine=next((v.response for v in votes if v.trusted_user_id == uid), None),
         votes=[
@@ -219,6 +265,11 @@ def create(
         .with_for_update()
     )
     require(a, "Analysis unavailable.", 404)
+    clip = None
+    if body.audio_pcm is not None:
+        require(body.share_report and a.input_type == "Audio",
+                "Audio must accompany a voice report.", 422)
+        clip = decode_clip(body.audio_pcm)
     prior = db.scalar(
         select(Emergency)
         .where(Emergency.analysis_id == a.id)
@@ -250,6 +301,10 @@ def create(
     )
     db.add(e)
     db.flush()
+    if clip is not None:
+        require(trusted, "Add an accepted family contact before sharing audio.", 409)
+        purge_audio(db)
+        db.add(FamilyAudio(request_id=e.id, pcm=clip))
     for c in trusted:
         target = other(c, u.id)
         db.add(Recipient(request_id=e.id, trusted_user_id=target, connection_id=c.id))
@@ -266,6 +321,23 @@ def requests(u: User = Depends(current), db: Session = Depends(database)):
             visible(u.id).order_by(Emergency.created_at.desc()).limit(100)
         )
     ]
+
+
+@router.get("/emergencies/{key}/audio")
+def playback(key: str, u: User = Depends(current), db: Session = Depends(database)):
+    raw = db.scalar(
+        select(FamilyAudio.pcm).where(
+            FamilyAudio.request_id == key,
+            FamilyAudio.request_id.in_(visible(u.id).with_only_columns(Emergency.id).where(
+                Emergency.share_report.is_(True),
+                Emergency.status.in_(("Pending", "Confirmed")),
+                Emergency.expires_at > now(),
+            )),
+        )
+    )
+    require(raw, "Recording unavailable or expired.", 404)
+    return AudioResponse(as_wav(raw), media_type="audio/wav",
+                         headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/emergencies/{key}")
@@ -324,6 +396,7 @@ def vote(
     )
     if body.response == "Deny":
         e.status = "Conflict"
+        db.execute(delete(FamilyAudio).where(FamilyAudio.request_id == key))
         announce(db, e, "Conflicting information • do not act")
     elif count >= e.required_confirmations and e.status != "Confirmed":
         e.status = "Confirmed"
@@ -338,6 +411,7 @@ def cancel(key: str, u: User = Depends(current), db: Session = Depends(database)
     e = db.scalar(select(Emergency).where(Emergency.id == key).with_for_update())
     require(e and e.user_id == u.id and e.status == "Pending" and e.expires_at > now())
     e.status = "Cancelled"
+    db.execute(delete(FamilyAudio).where(FamilyAudio.request_id == key))
     announce(db, e, "Verification cancelled")
     db.commit()
     return {"ok": True}
