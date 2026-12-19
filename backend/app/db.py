@@ -113,6 +113,7 @@ class Emergency(Row):
     user_id = fk("users")
     analysis_id = fk("analyses")
     approved_summary = C(S(240), nullable=False)
+    share_report = C(Boolean, nullable=False, default=False, server_default="false")
     required_confirmations = C(Integer, nullable=False)
     request_version = C(S(32), default=uid, nullable=False)
     status = C(S, default="Pending", nullable=False, index=True)
